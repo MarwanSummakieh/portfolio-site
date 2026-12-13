@@ -57,7 +57,7 @@ GitHub: https://github.com/MarwanSummakieh/storyroom
 
 SIMULATED PROSTHETIC VISION — MSc THESIS (Python, NumPy, OpenCV, PyTorch, RGB-D, RANSAC) — Research
 Master's thesis "Real-Time Depth-Based Walkable-Space Encoding for Simulated Prosthetic Vision in Indoor Navigation". A Python pipeline: RGB-D source → RANSAC floor + height-rule walkable-space detection → encoder (raw vs. simplified hazard-aware) → phosphene renderer with jitter/dropout/afterglow → latency metrics. Includes TinySegNet, a ~70K-parameter depthwise-separable U-Net trained on procedurally generated corridors, an evaluation CLI (IoU + latency), NYU Depth V2 support and a pytest suite. This is the platform for a human study. Dossier: /devlog/prosthetic-vision
-GitHub: https://github.com/MarwanSummakieh/real-time-video-feed-subsampling
+GitHub: https://github.com/MarwanSummakieh/prosthetic-vision-simulator
 
 MEDIAWAN (Node.js 22, node:sqlite, ffmpeg, Samsung Tizen, Docker Compose) — In production, educational/research only
 A study of media-server architecture: one Node process serving an SPA, session auth, admin panel, cached AniList metadata, source resolution with tiered quality ranking, per-device delivery decisions (direct play vs. remux vs. transcode via capability probing), a thin media proxy with SSRF guards and signed tokens, plus a Samsung Tizen TV app. Ships no content; every source is opt-in. Dossier: /devlog/mediawan
@@ -75,7 +75,7 @@ GitHub: https://github.com/MarwanSummakieh/Real-Time-Strategie
 
 BASKETBALL VR (Unity, C#, XR Interaction Toolkit, Oculus XR, HLSL)
 A VR basketball experience for Oculus headsets with physics-based ball throwing, scoring system, and HLSL shader effects. Built on the XR Interaction Toolkit.
-GitHub: https://github.com/MarwanSummakieh/Basket-Ball-VR
+GitHub: https://github.com/MarwanSummakieh/basketball-vr
 
 REEL DEAL / NINJAFISHINGVR (Unity 6, C#, XR Interaction Toolkit, OpenXR, Unity Input System, Unity UI Toolkit, URP, EzySlice)
 A finished VR fishing game made over 13 weeks. Players fish from a boat, store catches in a cooler, slice fish with a katana, earn money, and upgrade equipment. Marwan was a programmer and main responsible contributor for the hook mechanic and tutorial system, with shared responsibility for progression mechanics. The project includes thumbstick bobber control, moving target circle, success/fail progress, fish difficulty scaling, rod upgrade balancing, holographic tutorial panels, pulsing controller button highlights, blinking world-object guidance, wristwatch collection/equipment UI, sound/haptic feedback, EzySlice-based fish slicing, and user-test-driven iteration across 16 participants.
@@ -84,19 +84,19 @@ Project README: https://github.com/MarwanSummakieh/ReelDeal#readme
 
 NEURAL NETWORK FROM SCRATCH (Python)
 A ground-up neural network implementation in pure Python — no frameworks. Covers neurons, layers, ReLU and Softmax activations, dot products, and categorical cross-entropy loss.
-GitHub: https://github.com/MarwanSummakieh/Neural-Network
+GitHub: https://github.com/MarwanSummakieh/neural-network-from-scratch
 
 ELDEN RING SOCIAL GRAPHS (Python, Jupyter, NetworkX, NLP)
 Network analysis of the Elden Ring universe — mapping character relationships through community detection, NLP, and TF-IDF text analysis. DTU coursework.
-GitHub: https://github.com/MarwanSummakieh/social_graphs_project
+GitHub: https://github.com/MarwanSummakieh/elden-ring-lore-network
 
 EMERGENCY ALERT APP (React Native, Expo, TypeScript, Firebase)
 A mobile app for sending emergency alerts with real-time GPS location and push notifications. Built collaboratively with 3 contributors.
-GitHub: https://github.com/MarwanSummakieh/Emergency-Button
+GitHub: https://github.com/MarwanSummakieh/emergency-button
 
 CUSTOM TERMINAL (Go)
 A custom terminal emulator built from scratch in Go — exploring systems programming, command parsing, and process management.
-GitHub: https://github.com/MarwanSummakieh/Terminal
+GitHub: https://github.com/MarwanSummakieh/fyne-terminal
 
 NOT PIRATE BAY (React, TypeScript, Azure Static Web Apps)
 A React + TypeScript web application with Azure Static Web Apps CI/CD pipeline and GitHub Actions deployment.

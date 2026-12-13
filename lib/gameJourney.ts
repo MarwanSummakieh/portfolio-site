@@ -196,7 +196,7 @@ export const gameProjects: GameProject[] = [
       "Live viewer with debug/percept toggles, headless capture mode, and a pytest suite",
     ],
     tech: ["Python", "NumPy", "OpenCV", "PyTorch", "RGB-D", "RANSAC", "Computer Vision", "Human-Centered AI"],
-    links: [{ label: "GitHub repository", href: "https://github.com/MarwanSummakieh/real-time-video-feed-subsampling" }],
+    links: [{ label: "GitHub repository", href: "https://github.com/MarwanSummakieh/prosthetic-vision-simulator" }],
   },
   {
     slug: "mediawan",
@@ -332,7 +332,7 @@ export const gameProjects: GameProject[] = [
     links: [
       {
         label: "GitHub repository",
-        href: "https://github.com/MarwanSummakieh/Basket-Ball-VR",
+        href: "https://github.com/MarwanSummakieh/basketball-vr",
       },
     ],
   },
@@ -356,7 +356,7 @@ export const gameProjects: GameProject[] = [
     links: [
       {
         label: "GitHub repository",
-        href: "https://github.com/MarwanSummakieh/Neural-Network",
+        href: "https://github.com/MarwanSummakieh/neural-network-from-scratch",
       },
     ],
   },
@@ -380,7 +380,7 @@ export const gameProjects: GameProject[] = [
     links: [
       {
         label: "GitHub repository",
-        href: "https://github.com/MarwanSummakieh/social_graphs_project",
+        href: "https://github.com/MarwanSummakieh/elden-ring-lore-network",
       },
     ],
   },
@@ -404,7 +404,7 @@ export const gameProjects: GameProject[] = [
     links: [
       {
         label: "GitHub repository",
-        href: "https://github.com/MarwanSummakieh/Emergency-Button",
+        href: "https://github.com/MarwanSummakieh/emergency-button",
       },
     ],
   },
@@ -427,7 +427,7 @@ export const gameProjects: GameProject[] = [
     links: [
       {
         label: "GitHub repository",
-        href: "https://github.com/MarwanSummakieh/Terminal",
+        href: "https://github.com/MarwanSummakieh/fyne-terminal",
       },
     ],
   },
