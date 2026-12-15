@@ -11,7 +11,7 @@ const imageMap: Record<string, { src: string; alt: string }[]> = {
     { src: "/reel-deal/reel-deal-table-loop.webp", alt: "Reel Deal gameplay table scene" },
     { src: "/reel-deal/reel-deal-watch-ui.webp", alt: "Reel Deal wristwatch interface" },
   ],
-  marwanos: [{ src: "/work/marwanos-splash.webp", alt: "MarwanOS boot splash: the PC1 logo above 'Powered by MarwanOS'" }],
+  pc1: [{ src: "/work/pc1-splash.webp", alt: "The PC1 logo from the boot splash, pale blue on a dark background" }],
   "neon-frontier": [
     { src: "/work/neon-frontier.webp", alt: "Neon Frontier: the Vanguard starting base with the command console and minimap" },
     { src: "/work/neon-frontier-combat.webp", alt: "Neon Frontier: tank combat near a river crossing" },

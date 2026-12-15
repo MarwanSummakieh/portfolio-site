@@ -12,7 +12,7 @@ const pick = (slugs: string[]) =>
   slugs.map((s) => gameProjects.find((p) => p.slug === s)).filter(Boolean) as typeof gameProjects;
 
 // The home page shows a short, deliberate selection. Everything else lives on /work.
-const featured = pick(["marwanos", "neon-frontier", "storyroom"]);
+const featured = pick(["pc1", "neon-frontier", "storyroom"]);
 const freshRest = pick(["trader", "prosthetic-vision"]);
 const backCatalog = pick(["ninja-fishing-vr", "vibe-opsy", "elden-ring-social-graphs"]);
 
@@ -105,7 +105,7 @@ export default function Home() {
                 }}
               />
               <Image
-                src="/brand/marwanos-tag.webp"
+                src="/brand/marwan-tag.webp"
                 alt="MARWAN — wildstyle graffiti piece"
                 width={1404}
                 height={489}

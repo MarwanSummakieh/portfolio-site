@@ -4,7 +4,7 @@ Source for Marwan Summakieh's portfolio site: a Next.js app with a project devlo
 
 Live at [marwansummakieh.me](https://marwansummakieh.me) (also served at [marwan-summakieh.vercel.app](https://marwan-summakieh.vercel.app)).
 
-The site is branded around his wildstyle **MARWAN** graffiti piece (`public/brand/marwanos-tag.webp`).
+The site is branded around his wildstyle **MARWAN** graffiti piece (`public/brand/marwan-tag.webp`).
 
 ## Site map
 

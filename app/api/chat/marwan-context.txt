@@ -4,10 +4,10 @@ Phone: +45 27 29 78 28   Email: marwansummakieh97@gmail.com
 Copenhagen, Denmark
 
 SUMMARY
-Full-stack and systems engineer who ships whole systems: a Linux distro that boots into a controller shell (MarwanOS), a realtime multiplayer editor (Storyroom), a live trading bot (Trader), self-hosted media systems (Mediawan, Marusic), and a finished VR game (Reel Deal). Currently writing an MSc thesis in Human-Centered AI at DTU on simulated prosthetic vision. Practical experience with Next.js, React, TypeScript, Python, Node, Godot, Unity, Docker, Azure and MongoDB through internship, freelance, and cloud development roles. Open to full-stack, systems, and AI-adjacent roles in Copenhagen or remote.
+Full-stack and systems engineer who ships whole systems: a Linux distro that boots into a controller shell (PC1), a realtime multiplayer editor (Storyroom), a live trading bot (Trader), self-hosted media apps (Media and Music), and a finished VR game (Reel Deal). Currently writing an MSc thesis in Human-Centered AI at DTU on simulated prosthetic vision. Practical experience with Next.js, React, TypeScript, Python, Node, Godot, Unity, Docker, Azure and MongoDB through internship, freelance, and cloud development roles. Open to full-stack, systems, and AI-adjacent roles in Copenhagen or remote.
 
 CURRENT FOCUS
-Writing the master's thesis on simulated prosthetic vision (real-time depth-based walkable-space encoding) and building MarwanOS, a Yocto-built Linux gaming appliance with a Godot 4 shell. The site is organised as: / (home, Fresh Paint), /work (all pieces by shelf), /devlog (the Blackbook, one dossier per repo), /contact. The site's brand — the wildstyle "MARWAN OS" graffiti piece — is Marwan's own artwork.
+Writing the master's thesis on simulated prosthetic vision (real-time depth-based walkable-space encoding) and building PC1, a Yocto-built Linux gaming appliance with a Godot 4 shell. The site is organised as: / (home, Fresh Paint), /work (all pieces by shelf), /devlog (the Blackbook, one dossier per repo), /contact. The site's brand — the wildstyle "MARWAN OS" graffiti piece — is Marwan's own artwork.
 
 INTERESTS & CREATIVE PURSUITS
 • Creating visual experiences in VR — building immersive worlds and interactive environments using Unity and XR Interaction Toolkit
@@ -42,9 +42,9 @@ GITHUB PROJECTS (Personal & Academic)
 
 FRESH PAINT — 2026 (newest work, highlighted on the site's home page)
 
-MARWANOS (Godot 4, GDScript, Python, Yocto, systemd, Xorg, Bash, GitHub Actions) — In development
-A Linux distribution of its own, built with Yocto, that cold-boots straight into a controller-navigable gaming shell written in Godot 4. No desktop, no login screen, no visible text. It runs its own image and kernel, designed around two system slots and signed offline update bundles. Includes a silent boot, systemd services (app scanning, audio, Bluetooth, downloads, notifications, USB drives, update health checks) and architecture decision records. Phase 1 adds a Rust library daemon talking to the shell over JSON-RPC/WebSocket. The MarwanOS name is also Marwan's personal brand (the graffiti logo on the site). Dossier: /devlog/marwanos
-GitHub: https://github.com/MarwanSummakieh/MarwanOS
+PC1 (Godot 4, GDScript, Python, Yocto, systemd, Xorg, Bash, GitHub Actions) — In development
+A Linux distribution of its own, built with Yocto, that cold-boots straight into a controller-navigable gaming shell written in Godot 4. No desktop, no login screen, no visible text. It runs its own image and kernel, designed around two system slots and signed offline update bundles. Includes a silent boot, systemd services (app scanning, audio, Bluetooth, downloads, notifications, USB drives, update health checks) and architecture decision records. Phase 1 adds a Rust library daemon talking to the shell over JSON-RPC/WebSocket. PC1 was called MarwanOS until December 2026. Dossier: /devlog/pc1
+GitHub: https://github.com/MarwanSummakieh/pc1-os
 
 TRADER (Python 3.11, FastAPI, Alpaca API, pandas, NumPy, SQLite, pytest, Docker, GitHub Actions) — Live (paper trading)
 A Python trading research and execution bot that runs a $10,000 ETF sleeve on Alpaca paper trading. Four switchable strategies: tactical trend-following, fixed-weight income ETFs, six-month momentum rotation across nine ETFs, and the original intraday rules on about 60 US stocks. A durable order book records intent before submission and reconciles against the broker account after a restart. Includes a backtester over 5-minute and daily bars with expanding-window parameter selection, a market monitor, and a live FastAPI dashboard. A second instance trades crypto 24/7 on an internal simulator. Paper trading only, not financial advice. Dossier: /devlog/trader
@@ -59,13 +59,13 @@ SIMULATED PROSTHETIC VISION — MSc THESIS (Python, NumPy, OpenCV, PyTorch, RGB-
 Master's thesis "Real-Time Depth-Based Walkable-Space Encoding for Simulated Prosthetic Vision in Indoor Navigation". A Python pipeline: RGB-D source → RANSAC floor + height-rule walkable-space detection → encoder (raw vs. simplified hazard-aware) → phosphene renderer with jitter/dropout/afterglow → latency metrics. Includes TinySegNet, a ~70K-parameter depthwise-separable U-Net trained on procedurally generated corridors, an evaluation CLI (IoU + latency), NYU Depth V2 support and a pytest suite. This is the platform for a human study. Dossier: /devlog/prosthetic-vision
 GitHub: https://github.com/MarwanSummakieh/prosthetic-vision-simulator
 
-MEDIAWAN (Python, FastAPI, SQLite, FFmpeg, HLS, Docker) — In development, personal educational project
-A self-hosted, Plex-style media server for a home NAS. It scans the library folders, fetches posters and descriptions, tracks watch progress, and streams to browsers and TVs. Playback is chosen by codec per device: direct play, remux into HLS with the video copied, or transcode to H.264 with QuickSync, VA-API or x264, with automatic fallback. Version 3 is a rewrite in Python (FastAPI); it replaced an earlier Node.js version. Dossier: /devlog/mediawan
-GitHub: https://github.com/MarwanSummakieh/mediawan
+MEDIA, formerly Mediawan (Python, FastAPI, SQLite, FFmpeg, HLS, Docker) — In development, personal educational project
+A self-hosted, Plex-style media server for a home NAS. It scans the library folders, fetches posters and descriptions, tracks watch progress, and streams to browsers and TVs. Playback is chosen by codec per device: direct play, remux into HLS with the video copied, or transcode to H.264 with QuickSync, VA-API or x264, with automatic fallback. Version 3 is a rewrite in Python (FastAPI); it replaced an earlier Node.js version. Dossier: /devlog/media
+GitHub: https://github.com/MarwanSummakieh/media
 
-MARUSIC (Node.js, Express, youtubei.js, yt-dlp, SQLite, SSE, UPnP/DLNA, PWA, Kotlin, Android Auto) — In development, educational reference only
-A Spotify-style web music player: invite-only auth (scrypt, cookie sessions), per-user libraries, artist pages, lyrics, radio, daily mixes, jam sessions (shared queue + live control over server-sent events with host handoff), casting to smart TVs/Sonos over UPnP, PWA, and a Kotlin Android Auto companion app. Not affiliated with YouTube/Spotify/Sonos. Dossier: /devlog/marusic
-GitHub: https://github.com/MarwanSummakieh/marusic
+MUSIC, formerly Marusic (Node.js, Express, youtubei.js, yt-dlp, SQLite, SSE, UPnP/DLNA, PWA, Kotlin, Android Auto) — In development, educational reference only
+A Spotify-style web music player: invite-only auth (scrypt, cookie sessions), per-user libraries, artist pages, lyrics, radio, daily mixes, jam sessions (shared queue + live control over server-sent events with host handoff), casting to smart TVs/Sonos over UPnP, PWA, and a Kotlin Android Auto companion app. Not affiliated with YouTube/Spotify/Sonos. Dossier: /devlog/music
+GitHub: https://github.com/MarwanSummakieh/music
 
 OLDER PROJECTS
 

@@ -101,8 +101,8 @@ export const focusAreas: FocusArea[] = [
 export const gameProjects: GameProject[] = [
   // ─── Fresh paint (2026) ────────────────────────────────────────────────
   {
-    slug: "marwanos",
-    title: "MarwanOS",
+    slug: "pc1",
+    title: "PC1",
     status: "In development",
     category: "systems",
     year: 2026,
@@ -121,10 +121,10 @@ export const gameProjects: GameProject[] = [
       "Architecture decision records covering NVIDIA baseline, compositor choice, single-display appliance model, and an in-house Steam client",
     ],
     tech: ["Godot 4", "GDScript", "Python", "Yocto", "systemd", "Xorg", "Bash", "GitHub Actions"],
-    image: { src: "/work/marwanos-splash.webp", alt: "MarwanOS boot splash: the PC1 logo above 'Powered by MarwanOS'", center: true },
+    image: { src: "/work/pc1-splash.webp", alt: "The PC1 logo from the boot splash, pale blue on a dark background", center: true },
     links: [
-      { label: "GitHub repository", href: "https://github.com/MarwanSummakieh/MarwanOS" },
-      { label: "Phase 1 plan", href: "https://github.com/MarwanSummakieh/MarwanOS/blob/main/docs/phase-1-plan.md" },
+      { label: "GitHub repository", href: "https://github.com/MarwanSummakieh/pc1-os" },
+      { label: "Phase 1 plan", href: "https://github.com/MarwanSummakieh/pc1-os/blob/main/docs/phase-1-plan.md" },
     ],
   },
   {
@@ -200,8 +200,8 @@ export const gameProjects: GameProject[] = [
     links: [{ label: "GitHub repository", href: "https://github.com/MarwanSummakieh/prosthetic-vision-simulator" }],
   },
   {
-    slug: "mediawan",
-    title: "Mediawan",
+    slug: "media",
+    title: "Media",
     status: "In development",
     category: "software",
     year: 2026,
@@ -220,11 +220,11 @@ export const gameProjects: GameProject[] = [
     ],
     tech: ["Python", "FastAPI", "SQLite", "FFmpeg", "HLS", "JavaScript", "Docker"],
     note: "Personal, educational project built for one household's NAS, not a hosted service.",
-    links: [{ label: "GitHub repository", href: "https://github.com/MarwanSummakieh/mediawan" }],
+    links: [{ label: "GitHub repository", href: "https://github.com/MarwanSummakieh/media" }],
   },
   {
-    slug: "marusic",
-    title: "Marusic",
+    slug: "music",
+    title: "Music",
     status: "In development",
     category: "software",
     year: 2026,
@@ -243,7 +243,7 @@ export const gameProjects: GameProject[] = [
     ],
     tech: ["Node.js", "Express", "youtubei.js", "yt-dlp", "SQLite", "SSE", "UPnP / DLNA", "PWA", "Kotlin", "Android Auto"],
     note: "Educational reference only — not affiliated with YouTube, Spotify or Sonos.",
-    links: [{ label: "GitHub repository", href: "https://github.com/MarwanSummakieh/marusic" }],
+    links: [{ label: "GitHub repository", href: "https://github.com/MarwanSummakieh/music" }],
   },
 
   {

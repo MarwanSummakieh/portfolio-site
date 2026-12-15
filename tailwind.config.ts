@@ -16,7 +16,7 @@ export default {
         ring: "hsl(var(--ring))",
         primary: "hsl(var(--primary))",
         muted: { foreground: "hsl(var(--muted-foreground))" },
-        // MarwanOS brand
+        // Site brand
         wall: "var(--wall)",
         "wall-2": "var(--wall-2)",
         concrete: "var(--concrete)",

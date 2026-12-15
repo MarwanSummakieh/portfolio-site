@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg" },
   openGraph: {
     title: "Marwan Summakieh — Full-Stack & Systems Engineer",
-    description: "Full-stack & systems engineer in Copenhagen. Recent work: MarwanOS, Neon Frontier, Storyroom, Trader, and an MSc thesis on prosthetic vision.",
+    description: "Full-stack & systems engineer in Copenhagen. Recent work: PC1, Neon Frontier, Storyroom, Trader, and an MSc thesis on prosthetic vision.",
     url: siteUrl,
     siteName: "Marwan Summakieh",
     type: "website",

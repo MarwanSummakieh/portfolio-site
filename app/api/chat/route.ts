@@ -206,12 +206,12 @@ Phone: +45 27 29 78 28
 CONTACT_INFO_END`;
   }
 
-  if (normalized.includes("marwanos") || normalized.includes("linux") || normalized.includes("godot") || normalized.includes("yocto") || normalized.includes("os ")) {
-    return "MarwanOS is Marwan's own Linux distro, built with Yocto, that boots straight into a controller-driven Godot 4 shell — no desktop, no login, no visible text. Dossier: `/devlog/marwanos`. Source: https://github.com/MarwanSummakieh/MarwanOS";
+  if (normalized.includes("pc1") || normalized.includes("marwanos") || normalized.includes("linux") || normalized.includes("godot") || normalized.includes("yocto") || normalized.includes("os ")) {
+    return "PC1 is Marwan's own Linux distro, built with Yocto, that boots straight into a controller-driven Godot 4 shell — no desktop, no login, no visible text. Dossier: `/devlog/pc1`. Source: https://github.com/MarwanSummakieh/pc1-os";
   }
 
   if (normalized.includes("new") || normalized.includes("recent") || normalized.includes("latest") || normalized.includes("2026") || normalized.includes("fresh")) {
-    return "New in 2026: MarwanOS (a Yocto-built Linux + Godot shell), Trader (live Alpaca paper-trading bot, https://trader.marwansummakieh.me), Storyroom (realtime Yjs/TipTap novel-writing workspace), Neon Frontier (a single-player RTS in Unity 6 with a downloadable Windows demo), an MSc thesis on simulated prosthetic vision, Mediawan (a self-hosted media server) and Marusic (a web music player with jam sessions). See the home page and `/work`.";
+    return "New in 2026: PC1 (a Yocto-built Linux + Godot shell), Trader (live Alpaca paper-trading bot, https://trader.marwansummakieh.me), Storyroom (realtime Yjs/TipTap novel-writing workspace), Neon Frontier (a single-player RTS in Unity 6 with a downloadable Windows demo), an MSc thesis on simulated prosthetic vision, Media (a self-hosted media server) and Music (a web music player with jam sessions). See the home page and `/work`.";
   }
 
   if (normalized.includes("trader") || normalized.includes("trading") || normalized.includes("alpaca")) {
@@ -227,14 +227,14 @@ CONTACT_INFO_END`;
   }
 
   if (normalized.includes("software") || normalized.includes("react") || normalized.includes("next") || normalized.includes("azure") || normalized.includes("cloud") || normalized.includes("backend")) {
-    return "Software: Marwan has shipped production-facing apps with Next.js, React, Node, Flask, Docker, MongoDB, Azure, PowerShell, SharePoint REST API, and Office Add-ins. Paid work: Second Sun, Joker IT, and freelance Track & Trace delivery. Recent personal software: Storyroom, Trader, Mediawan, Marusic — see `/work`.";
+    return "Software: Marwan has shipped production-facing apps with Next.js, React, Node, Flask, Docker, MongoDB, Azure, PowerShell, SharePoint REST API, and Office Add-ins. Paid work: Second Sun, Joker IT, and freelance Track & Trace delivery. Recent personal software: Storyroom, Trader, Media, Music — see `/work`.";
   }
 
   if (normalized.includes("repo") || normalized.includes("project") || normalized.includes("devlog")) {
-    return "Every repository is listed at `/devlog`, newest first, each with a detail page (focus, milestones, stack, source). Good starting points: MarwanOS, Storyroom, Trader, Reel Deal, Vibe-Opsy. Everything grouped by type is at `/work`.";
+    return "Every repository is listed at `/devlog`, newest first, each with a detail page (focus, milestones, stack, source). Good starting points: PC1, Storyroom, Trader, Reel Deal, Vibe-Opsy. Everything grouped by type is at `/work`.";
   }
 
-  return "I can answer about Marwan's recent work (MarwanOS, Trader, Storyroom, thesis), software background, games & VR, the devlog, tech stack, or contact info. Try: `what's new`, `tell me about MarwanOS`, `show game projects`, or `contact info`.";
+  return "I can answer about Marwan's recent work (PC1, Trader, Storyroom, thesis), software background, games & VR, the devlog, tech stack, or contact info. Try: `what's new`, `tell me about PC1`, `show game projects`, or `contact info`.";
 }
 
 // API Route Handler

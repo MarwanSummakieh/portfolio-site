@@ -41,7 +41,7 @@ const SiteHeader = () => {
         <div className="flex items-center justify-between gap-4">
           <Link href="/" className="group inline-flex items-center gap-3" aria-label="Home">
             <Image
-              src="/brand/marwanos-tag.webp"
+              src="/brand/marwan-tag.webp"
               alt="Marwan"
               width={1404}
               height={489}

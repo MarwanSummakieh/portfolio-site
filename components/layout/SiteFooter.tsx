@@ -18,7 +18,7 @@ const SiteFooter = () => {
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[1.2fr,1fr] md:items-end">
           <div>
-            <Image src="/brand/marwanos-tag.webp" alt="Marwan" width={1404} height={489} className="h-12 w-auto opacity-90" />
+            <Image src="/brand/marwan-tag.webp" alt="Marwan" width={1404} height={489} className="h-12 w-auto opacity-90" />
             <p className="mt-5 max-w-md text-sm leading-6 text-chalk-dim">{profileContent.availability}</p>
           </div>
           <div className="flex flex-col gap-4 md:items-end">
