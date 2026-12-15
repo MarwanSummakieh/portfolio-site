@@ -42,12 +42,12 @@ GITHUB PROJECTS (Personal & Academic)
 
 FRESH PAINT — 2026 (newest work, highlighted on the site's home page)
 
-MARWANOS (Godot 4, GDScript, bootc, Fedora / Universal Blue, systemd, gamescope, Plymouth, Bash, GitHub Actions) — In production
+MARWANOS (Godot 4, GDScript, bootc, Fedora / Universal Blue, systemd, gamescope, Plymouth, Bash, GitHub Actions) — In development
 A Fedora-based, image-mode Linux distribution built on bootc that cold-boots straight into a controller-navigable gaming shell written in Godot 4. No desktop, no login screen, no visible text. The OS is a container image; upgrades ship via `bootc upgrade` with `bootc rollback` as undo. Includes a silent boot pipeline (custom Plymouth theme, hidden GRUB), a fleet of systemd units (app scan/launch, flatpak installs, flight recorder, boot-success watchdog, USB automount, display profiles), a dev-mode flag that enables sshd/terminal, and 12 architecture decision records. Phase 1 adds a Rust library daemon talking to the shell over JSON-RPC/WebSocket. The MarwanOS name is also Marwan's personal brand (the graffiti logo on the site). Dossier: /devlog/marwanos
 GitHub: https://github.com/MarwanSummakieh/MarwanOS
 
-TRADER (Python 3.11, FastAPI, Alpaca API, pandas, SQLite, Docker) — Live (paper trading)
-An automated intraday momentum trading bot for US equities executing through Alpaca paper trading with server-side bracket orders (ATR stops, 3R take-profit, R-based trailing), a live FastAPI dashboard, and a backtest/parameter-sweep engine over 5-minute bars that every rule was validated against on a train/holdout split with walk-forward checks and honest cost modelling. A second instance trades crypto 24/7 on an internal simulator. Paper trading only, not financial advice. Dossier: /devlog/trader
+TRADER (Python 3.11, FastAPI, Alpaca API, pandas, NumPy, SQLite, pytest, Docker, GitHub Actions) — Live (paper trading)
+A Python trading research and execution bot that runs a $10,000 ETF sleeve on Alpaca paper trading. Four switchable strategies: tactical trend-following, fixed-weight income ETFs, six-month momentum rotation across nine ETFs, and the original intraday rules on about 60 US stocks. A durable order book records intent before submission and reconciles against the broker account after a restart. Includes a backtester over 5-minute and daily bars with expanding-window parameter selection, a market monitor, and a live FastAPI dashboard. A second instance trades crypto 24/7 on an internal simulator. Paper trading only, not financial advice. Dossier: /devlog/trader
 Live: https://trader.marwansummakieh.me
 GitHub: https://github.com/MarwanSummakieh/trader
 
@@ -59,19 +59,20 @@ SIMULATED PROSTHETIC VISION — MSc THESIS (Python, NumPy, OpenCV, PyTorch, RGB-
 Master's thesis "Real-Time Depth-Based Walkable-Space Encoding for Simulated Prosthetic Vision in Indoor Navigation". A Python pipeline: RGB-D source → RANSAC floor + height-rule walkable-space detection → encoder (raw vs. simplified hazard-aware) → phosphene renderer with jitter/dropout/afterglow → latency metrics. Includes TinySegNet, a ~70K-parameter depthwise-separable U-Net trained on procedurally generated corridors, an evaluation CLI (IoU + latency), NYU Depth V2 support and a pytest suite. This is the platform for a human study. Dossier: /devlog/prosthetic-vision
 GitHub: https://github.com/MarwanSummakieh/prosthetic-vision-simulator
 
-MEDIAWAN (Node.js 22, node:sqlite, ffmpeg, Samsung Tizen, Docker Compose) — In production, educational/research only
-A study of media-server architecture: one Node process serving an SPA, session auth, admin panel, cached AniList metadata, source resolution with tiered quality ranking, per-device delivery decisions (direct play vs. remux vs. transcode via capability probing), a thin media proxy with SSRF guards and signed tokens, plus a Samsung Tizen TV app. Ships no content; every source is opt-in. Dossier: /devlog/mediawan
+MEDIAWAN (Python, FastAPI, SQLite, FFmpeg, HLS, Docker) — In development, personal educational project
+A self-hosted, Plex-style media server for a home NAS. It scans the library folders, fetches posters and descriptions, tracks watch progress, and streams to browsers and TVs. Playback is chosen by codec per device: direct play, remux into HLS with the video copied, or transcode to H.264 with QuickSync, VA-API or x264, with automatic fallback. Version 3 is a rewrite in Python (FastAPI); it replaced an earlier Node.js version. Dossier: /devlog/mediawan
 GitHub: https://github.com/MarwanSummakieh/mediawan
 
-MARUSIC (Node.js, Express, youtubei.js, yt-dlp, SQLite, SSE, UPnP/DLNA, PWA, Kotlin, Android Auto) — In production, educational reference only
+MARUSIC (Node.js, Express, youtubei.js, yt-dlp, SQLite, SSE, UPnP/DLNA, PWA, Kotlin, Android Auto) — In development, educational reference only
 A Spotify-style web music player: invite-only auth (scrypt, cookie sessions), per-user libraries, artist pages, lyrics, radio, daily mixes, jam sessions (shared queue + live control over server-sent events with host handoff), casting to smart TVs/Sonos over UPnP, PWA, and a Kotlin Android Auto companion app. Not affiliated with YouTube/Spotify/Sonos. Dossier: /devlog/marusic
 GitHub: https://github.com/MarwanSummakieh/marusic
 
 OLDER PROJECTS
 
-REAL-TIME STRATEGIE (Unity, C#, ShaderLab)
-An RTS prototype in Unity with behavior-tree driven AI, drag-select unit management, and custom ShaderLab shader effects.
-GitHub: https://github.com/MarwanSummakieh/Real-Time-Strategie
+NEON FRONTIER (Unity 6, C#, URP, Unity Input System, Blender, Inno Setup) — Released, 2026
+A single-player military RTS with two original factions, 52 unit and structure variants and one battlefield. Base building, supply economy, power, research, fog of war, air sorties and AI skirmishes at three difficulty levels. The Windows demo is a free download. Dossier: /devlog/neon-frontier
+GitHub: https://github.com/MarwanSummakieh/neon-frontier
+Download: https://github.com/MarwanSummakieh/neon-frontier/releases/latest
 
 BASKETBALL VR (Unity, C#, XR Interaction Toolkit, Oculus XR, HLSL)
 A VR basketball experience for Oculus headsets with physics-based ball throwing, scoring system, and HLSL shader effects. Built on the XR Interaction Toolkit.
@@ -89,6 +90,7 @@ GitHub: https://github.com/MarwanSummakieh/neural-network-from-scratch
 ELDEN RING SOCIAL GRAPHS (Python, Jupyter, NetworkX, NLP)
 Network analysis of the Elden Ring universe — mapping character relationships through community detection, NLP, and TF-IDF text analysis. DTU coursework.
 GitHub: https://github.com/MarwanSummakieh/elden-ring-lore-network
+Live explorer: https://marwansummakieh.github.io/elden-ring-lore-network/
 
 EMERGENCY ALERT APP (React Native, Expo, TypeScript, Firebase)
 A mobile app for sending emergency alerts with real-time GPS location and push notifications. Built collaboratively with 3 contributors.
@@ -98,10 +100,6 @@ CUSTOM TERMINAL (Go)
 A custom terminal emulator built from scratch in Go — exploring systems programming, command parsing, and process management.
 GitHub: https://github.com/MarwanSummakieh/fyne-terminal
 
-NOT PIRATE BAY (React, TypeScript, Azure Static Web Apps)
-A React + TypeScript web application with Azure Static Web Apps CI/CD pipeline and GitHub Actions deployment.
-GitHub: https://github.com/MarwanSummakieh/Not-Pirate-bay
-
 COLLABORATIVE PROJECTS
 
 VIBE-OPSY — SKIN CANCER DETECTION AI (React 19, TypeScript, Three.js, React Three Fiber, Framer Motion, Tailwind CSS, Cloudflare Workers)
@@ -109,17 +107,9 @@ An ML-focused skin lesion classification app that performs multi-class predictio
 Live: https://vibe-opsy.aryan-mi.workers.dev/
 GitHub: https://github.com/Aryan-Mi/vibe-opsy
 
-MULTI-AGENT SYSTEM WARMUP (Python, AI Planning, Search Algorithms)
-A multi-agent systems exercise from DTU course 02285 — implementing collaborative agent planning, coordination, and problem-solving in structured environments.
-GitHub: https://github.com/WendyHui805/02285-Multi-Agent-System-Warmup
-
 EDUCATION
 Master's in Human-Centered Artificial Intelligence (In progress) — DTU, Denmark's Technical University
 Bachelor's in Software Engineering, VIA University College, Denmark (2019 - 2022)
-• Algorithms and Data Structures: C
-• .NET Development: A
-• Game Development: B
-• Interaction Design: A
 
 CERTIFICATIONS
 Microsoft Certified: Power Platform App Maker Associate

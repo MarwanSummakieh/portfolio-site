@@ -9,7 +9,7 @@ export type ProjectCategory = "systems" | "software" | "games" | "research";
 export interface GameProject {
   slug: string;
   title: string;
-  status: "Prototype" | "In Production" | "Released" | "Research" | "Live";
+  status: "Prototype" | "In development" | "Released" | "Research" | "Live";
   summary: string;
   focus: string;
   outcomes: string[];
@@ -23,8 +23,8 @@ export interface GameProject {
   fresh?: boolean;
   /** One-line hook, shorter than summary. */
   hook?: string;
-  /** Local hero image (public path). */
-  image?: { src: string; alt: string };
+  /** Local hero image (public path). `center` keeps the middle of the image in view when it is cropped. */
+  image?: { src: string; alt: string; center?: boolean };
   /** Note shown alongside the piece (e.g. educational disclaimer). */
   note?: string;
 }
@@ -103,7 +103,7 @@ export const gameProjects: GameProject[] = [
   {
     slug: "marwanos",
     title: "MarwanOS",
-    status: "In Production",
+    status: "In development",
     category: "systems",
     year: 2026,
     fresh: true,
@@ -121,6 +121,7 @@ export const gameProjects: GameProject[] = [
       "12 architecture decision records covering NVIDIA baseline, compositor choice, single-display appliance model, and an in-house Steam client",
     ],
     tech: ["Godot 4", "GDScript", "bootc", "Fedora / Universal Blue", "systemd", "gamescope", "Plymouth", "Bash", "Containerfile", "GitHub Actions"],
+    image: { src: "/work/marwanos-splash.webp", alt: "MarwanOS boot splash: the PC1 logo above 'Powered by MarwanOS'", center: true },
     links: [
       { label: "GitHub repository", href: "https://github.com/MarwanSummakieh/MarwanOS" },
       { label: "Phase 1 plan", href: "https://github.com/MarwanSummakieh/MarwanOS/blob/main/docs/phase-1-plan.md" },
@@ -133,19 +134,19 @@ export const gameProjects: GameProject[] = [
     category: "software",
     year: 2026,
     fresh: true,
-    hook: "An intraday momentum bot on Alpaca paper trading with server-side bracket orders, a live dashboard, and a backtest engine every rule was validated against.",
+    hook: "A trading research and execution bot that runs ETF strategies on Alpaca paper trading, with a live dashboard, backtests and walk-forward validation.",
     summary:
-      "An automated intraday momentum trading bot for US equities executing through Alpaca paper trading with server-side bracket orders, a FastAPI dashboard, and a backtest / parameter-sweep engine over 5-minute bars. A second, independent instance trades crypto 24/7 on an internal fill simulator with its own ledger.",
+      "A Python trading research and execution bot that runs a $10,000 ETF sleeve on Alpaca paper trading, with a FastAPI dashboard, backtests and walk-forward validation. A second, independent instance trades crypto 24/7 with its own $1,000 ledger on an internal fill simulator.",
     focus:
-      "Every entry/exit gate (EMA stack, ADX, RSI band, EMA50 regime, no-late-entries, earnings blackout) was validated on a train/holdout split with walk-forward checks and honest cost modelling — spread, slippage, and SEC/FINRA fees — before it was allowed to trade.",
+      "Execution safety before returns: a durable order book records intent before an order is submitted, recovers uncertain orders across restarts, reconciles against the full Alpaca account, and pauses on anything it does not own.",
     outcomes: [
-      "Scanner → entry → exit loop over a ~60-symbol universe every 5 minutes during market hours",
-      "ATR-anchored stops, 3R take-profit and R-based trailing stops resting server-side at the broker so exits fire even if the process dies",
-      "SQLite trade ledger as the single source of truth; one instance per asset class with separate capital",
-      "Backtest CLI with parameter sweeps; documented net edge (~+0.14R/trade after all costs) and a crypto rule adopted for drawdown control, edge explicitly marked unproven",
-      "Live FastAPI dashboard for stocks and crypto, deployed with Docker",
+      "Four switchable strategies: tactical trend-following, fixed-weight income ETFs, six-month momentum rotation across nine ETFs, and the original intraday rules on ~60 US stocks",
+      "Durable order book that records intent before submission and reconciles against the broker account after a restart",
+      "Backtester over 5-minute and daily bars with expanding-window parameter selection, cost sensitivity and dated research reports",
+      "Market monitor on the dashboard: trend, downturn stress, inflation (FRED CPI), news and social pulse, all informational only",
+      "Docker image published to GHCR by GitHub Actions, running on a NAS behind a Cloudflare tunnel",
     ],
-    tech: ["Python 3.11", "FastAPI", "Alpaca API", "pandas", "SQLite", "Docker"],
+    tech: ["Python 3.11", "FastAPI", "Alpaca API", "pandas", "NumPy", "SQLite", "pytest", "Docker", "GitHub Actions"],
     note: "Paper trading only. Nothing here is financial advice.",
     links: [
       { label: "Live dashboard", href: "https://trader.marwansummakieh.me" },
@@ -201,30 +202,30 @@ export const gameProjects: GameProject[] = [
   {
     slug: "mediawan",
     title: "Mediawan",
-    status: "In Production",
+    status: "In development",
     category: "software",
     year: 2026,
     fresh: true,
-    hook: "A self-hosted, invite-only streaming front-end study: one Node process for auth, admin, cached metadata, delivery decisions and transcoding — plus a Samsung Tizen TV app.",
+    hook: "A self-hosted, Plex-style media server for a home NAS: it scans your folders and picks direct play, remux or transcode per device.",
     summary:
-      "A study of media-server architecture: a single Node process serving an SPA, session auth, an admin panel, cached AniList metadata, source resolution, per-device delivery decisions (direct play vs. remux vs. transcode), and a thin media proxy — with a companion Samsung Tizen TV app. Published for educational purposes; ships no content, indexes or credentials.",
+      "A self-hosted, Plex-style media server for the films and shows on your own NAS. It scans the library folders, fetches posters and descriptions, remembers where everyone got to, and streams to browsers and TVs, copying the original video whenever the device can play it and re-encoding only when it cannot. Version 3 is a rewrite in Python (FastAPI) with a dependency-free web UI.",
     focus:
-      "Delivery engineering: probing what the requesting device can actually decode, copying streams whenever possible, and treating an unnecessary lossy transcode as a regression. Independent backends fail over instead of failing the request.",
+      "Delivery engineering: the browser reports what it can decode with each play request, the server copies streams whenever possible, and an unnecessary lossy transcode is treated as a regression. If a device fails to play what it claimed it could, the player steps up one level and resumes where it stopped.",
     outcomes: [
-      "Capability probing + per-track remux/transcode sessions with ffmpeg; direct play preferred",
-      "Tiered source ranking with a quality floor; provider chain that moves on when one is down or rate-limited",
-      "Security layer: headers, rate limiting, SSRF guards, signed media tokens; SQLite via node:sqlite",
-      "Browser UI and a separate TV-optimised UI packaged as a Tizen app",
-      "node:test suites, Docker Compose deployment path, diagnostic scripts",
+      "Folder scanner that understands movie folders, seasons, absolute anime numbering and sidecar subtitles, with a manual review queue for files it cannot place",
+      "Playback chosen by codec per device: direct play, remux into HLS with the video copied, or transcode to H.264 with QuickSync, VA-API or x264",
+      "Automatic fallback from direct play to remux to transcode, and from hardware to software encoding, without losing the playback position",
+      "Metadata and artwork cached locally, with admin edits locked against later refreshes and an offline mode",
+      "Runs in Docker on an Intel N100 NAS",
     ],
-    tech: ["Node.js 22", "JavaScript", "node:sqlite", "ffmpeg", "Samsung Tizen", "Docker Compose"],
-    note: "Educational / research project. No content is hosted or distributed; every source is opt-in.",
+    tech: ["Python", "FastAPI", "SQLite", "FFmpeg", "HLS", "JavaScript", "Docker"],
+    note: "Personal, educational project built for one household's NAS, not a hosted service.",
     links: [{ label: "GitHub repository", href: "https://github.com/MarwanSummakieh/mediawan" }],
   },
   {
     slug: "marusic",
     title: "Marusic",
-    status: "In Production",
+    status: "In development",
     category: "software",
     year: 2026,
     fresh: true,
@@ -245,31 +246,34 @@ export const gameProjects: GameProject[] = [
     links: [{ label: "GitHub repository", href: "https://github.com/MarwanSummakieh/marusic" }],
   },
 
-  // ─── Older pieces ──────────────────────────────────────────────────────
   {
-    slug: "real-time-strategie",
+    slug: "neon-frontier",
     category: "games",
-    year: 2025,
-    title: "Real-Time Strategie",
-    status: "Prototype",
+    year: 2026,
+    fresh: true,
+    title: "Neon Frontier",
+    status: "Released",
+    hook: "A single-player military RTS in Unity 6 with two original factions, base building, fog of war and air sorties. The Windows demo is free to download.",
     summary:
-      "A Unity RTS prototype combining unit selection, behavior-tree driven AI, and custom ShaderLab effects — with a playable demo on YouTube.",
+      "A single-player military RTS with two original factions, 52 unit and structure variants, and a contested river valley. Establish supply lines, develop your technology, and break through the enemy defenses in a complete skirmish from deployment to victory.",
     focus:
-      "Exploring core RTS mechanics with decision-making AI, camera control, unit management, and shader-driven visual clarity.",
+      "Shipping a complete skirmish loop rather than a tech demo: base building, economy, production, research, combat, AI opponents at three difficulty levels, victory and rematch, packaged as a Windows installer anyone can run without Unity.",
     outcomes: [
-      "Implemented behavior trees guiding enemy decision-making and combat AI",
-      "Built drag-select unit selection with formation movement",
-      "Created custom ShaderLab shaders for visual feedback and readability",
-      "Shipped a playable prototype with full game loop",
+      "Two factions, each with 16 mobile unit types and 10 structures: infantry, armor, artillery, air defense and aircraft",
+      "Economy and base management: supply income, production queues, rally points, power generation and technology prerequisites",
+      "Air sorties: airfields with four reserved aircraft slots, limited ammunition, and return-to-land rearming",
+      "Fog of war, veteran ranks, control groups, attack move and a tactical minimap",
+      "Windows installer and portable ZIP built by script with Inno Setup, plus an automated install and uninstall test",
     ],
-    tech: ["Unity", "C#", "ShaderLab", "AI Behavior Trees"],
+    tech: ["Unity 6", "C#", "URP", "Unity Input System", "Blender", "Inno Setup", "Git LFS"],
+    image: { src: "/work/neon-frontier.webp", alt: "Neon Frontier: the Vanguard starting base with the command console, minimap and production queue" },
     links: [
-      {
-        label: "GitHub repository",
-        href: "https://github.com/MarwanSummakieh/Real-Time-Strategie",
-      },
+      { label: "GitHub repository", href: "https://github.com/MarwanSummakieh/neon-frontier" },
+      { label: "Download Windows demo", href: "https://github.com/MarwanSummakieh/neon-frontier/releases/latest" },
     ],
   },
+
+  // ─── Older pieces ──────────────────────────────────────────────────────
 
   {
     slug: "ninja-fishing-vr",
@@ -382,6 +386,10 @@ export const gameProjects: GameProject[] = [
         label: "GitHub repository",
         href: "https://github.com/MarwanSummakieh/elden-ring-lore-network",
       },
+      {
+        label: "Live explorer",
+        href: "https://marwansummakieh.github.io/elden-ring-lore-network/",
+      },
     ],
   },
   {
@@ -432,29 +440,6 @@ export const gameProjects: GameProject[] = [
     ],
   },
   {
-    slug: "not-pirate-bay",
-    category: "software",
-    year: 2024,
-    title: "Not Pirate Bay",
-    status: "Prototype",
-    summary:
-      "A React + TypeScript web application with Azure Static Web Apps CI/CD — demonstrating modern frontend architecture and automated cloud deployment.",
-    focus:
-      "Practicing React architecture, TypeScript patterns, and Azure DevOps integration with automated deployments.",
-    outcomes: [
-      "Set up Azure Static Web Apps CI/CD pipeline with GitHub Actions",
-      "Built a typed React frontend with TypeScript and component architecture",
-      "Configured automated deployment workflows for seamless delivery",
-    ],
-    tech: ["React", "TypeScript", "Azure Static Web Apps", "GitHub Actions"],
-    links: [
-      {
-        label: "GitHub repository",
-        href: "https://github.com/MarwanSummakieh/Not-Pirate-bay",
-      },
-    ],
-  },
-  {
     slug: "vibe-opsy",
     category: "software",
     year: 2025,
@@ -483,29 +468,6 @@ export const gameProjects: GameProject[] = [
       {
         label: "GitHub repository",
         href: "https://github.com/Aryan-Mi/vibe-opsy",
-      },
-    ],
-  },
-  {
-    slug: "multi-agent-system",
-    category: "research",
-    year: 2025,
-    title: "Multi-Agent System Warmup",
-    status: "Research",
-    summary:
-      "A multi-agent systems exercise from DTU course 02285 — implementing collaborative agent planning, coordination, and problem-solving in structured environments.",
-    focus:
-      "Exploring multi-agent coordination, search algorithms, and collaborative planning strategies for complex problem spaces.",
-    outcomes: [
-      "Implemented multi-agent search and planning algorithms",
-      "Built agent coordination and communication protocols",
-      "Solved complex multi-agent planning problems collaboratively",
-    ],
-    tech: ["Python", "Multi-Agent Systems", "AI Planning", "Search Algorithms"],
-    links: [
-      {
-        label: "GitHub repository",
-        href: "https://github.com/WendyHui805/02285-Multi-Agent-System-Warmup",
       },
     ],
   },

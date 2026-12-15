@@ -3,7 +3,7 @@ import type { GameProject } from "@/lib/gameJourney";
 const styles: Record<GameProject["status"], string> = {
   Live: "sticker-tag",
   Released: "sticker-sky",
-  "In Production": "sticker-peach",
+  "In development": "sticker-peach",
   Prototype: "",
   Research: "sticker-violet",
 };

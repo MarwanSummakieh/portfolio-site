@@ -28,6 +28,12 @@ export interface ContactLink {
   href: string;
 }
 
+export interface EducationItem {
+  school: string;
+  degree: string;
+  period: string;
+}
+
 export interface ProfileContent {
   name: string;
   role: string;
@@ -37,6 +43,9 @@ export interface ProfileContent {
   availability: string;
   values: ValueStatement[];
   experiences: ExperienceItem[];
+  education: EducationItem[];
+  certifications: string[];
+  languages: string[];
   skills: {
     strengths: string[];
     tools: string[];
@@ -116,6 +125,20 @@ export const profileContent: ProfileContent = {
       tech: ["Azure", "PowerShell", "React", "Microsoft Office Add-in", "SharePoint REST API", "OAuth"],
     },
   ],
+  education: [
+    {
+      school: "DTU, Technical University of Denmark",
+      degree: "MSc Human-Centered Artificial Intelligence",
+      period: "In progress, writing the thesis",
+    },
+    {
+      school: "VIA University College",
+      degree: "BSc Software Engineering",
+      period: "2019 – 2022",
+    },
+  ],
+  certifications: ["Microsoft Certified: Power Platform App Maker Associate (2024)"],
+  languages: ["English (bilingual)", "Arabic (native)", "Danish (spoken)"],
   skills: {
     strengths: [
       "Full-stack product delivery",

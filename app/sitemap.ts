@@ -1,8 +1,9 @@
 import { MetadataRoute } from "next";
 import { gameProjects } from "@/lib/gameJourney";
+import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://marwansummakieh.com";
+  const baseUrl = siteUrl;
   const now = new Date();
   const pieces = gameProjects
     .filter((p) => p.links?.some((l) => l.href.includes("github.com")))

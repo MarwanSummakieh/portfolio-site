@@ -38,7 +38,7 @@ const PieceCard = ({ project, index = 0, variant = "tile", showTech = 5 }: Piece
                 alt={project.image.alt}
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover object-left-top"
+                className={`object-cover ${project.image.center ? "object-center" : "object-left-top"}`}
               />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-wall/70 via-transparent to-transparent" />
             </>

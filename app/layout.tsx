@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ChatDrawer from "@/components/layout/ChatDrawer";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,15 +23,17 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://marwansummakieh.com"),
+  metadataBase: new URL(siteUrl),
   title: "Marwan Summakieh — Full-Stack & Systems Engineer",
   description:
-    "Marwan Summakieh ships whole systems: a Linux distro that boots into a controller shell, realtime multiplayer editors, live trading bots, media servers, and finished VR games. MSc Human-Centered AI @ DTU, Copenhagen.",
+    "Marwan Summakieh ships whole systems: a Linux distro that boots into a controller shell, a finished RTS and a VR game, a realtime multiplayer editor, and a paper-trading bot with a live dashboard. MSc Human-Centered AI @ DTU, Copenhagen.",
   icons: { icon: "/icon.svg" },
   openGraph: {
-    title: "Marwan Summakieh",
-    description: "Full-stack & systems engineer in Copenhagen. Recent work: MarwanOS, Trader, Storyroom, Mediawan, Marusic, and an MSc thesis on prosthetic vision.",
-    images: ["/brand/marwanos-tag.webp"],
+    title: "Marwan Summakieh — Full-Stack & Systems Engineer",
+    description: "Full-stack & systems engineer in Copenhagen. Recent work: MarwanOS, Neon Frontier, Storyroom, Trader, and an MSc thesis on prosthetic vision.",
+    url: siteUrl,
+    siteName: "Marwan Summakieh",
+    type: "website",
   },
 };
 

@@ -6,7 +6,7 @@ import fs from 'fs';
 import path from 'path';
 
 const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL ?? "openai/gpt-4.1-mini";
-const OPENROUTER_REFERRER = process.env.OPENROUTER_APP_URL ?? "https://marwansummakieh.com";
+const OPENROUTER_REFERRER = process.env.OPENROUTER_APP_URL ?? "https://marwansummakieh.me";
 
 function getApiKey(): string | null {
   return process.env.OPENROUTER_API_KEY ?? null;
@@ -131,7 +131,7 @@ Marwan Summakieh
  Education
  MASTER'S IN HUMAN-CENTERED ARTIFICIAL INTELLIGENCE (In progress)
  BACHELOR'S IN SOFTWARE ENGINEERING
-VIA UNIVERSITY COLLEGE - DENMARK (2019 - 2022) - Algorithms and Data Structures: C, .NET Development: A, Game Development: B, Interaction Design: A
+VIA UNIVERSITY COLLEGE - DENMARK (2019 - 2022)
  MICROSOFT CERTIFIED: POWER PLATFORM APP MAKER ASSOCIATE
  Credential ID: F3E768ADDBF1844
  Certification number: ADE462-0AECAQ
@@ -211,11 +211,11 @@ CONTACT_INFO_END`;
   }
 
   if (normalized.includes("new") || normalized.includes("recent") || normalized.includes("latest") || normalized.includes("2026") || normalized.includes("fresh")) {
-    return "New in 2026: MarwanOS (bootc Linux + Godot shell), Trader (live Alpaca paper-trading bot, https://trader.marwansummakieh.me), Storyroom (realtime Yjs/TipTap novel-writing workspace), an MSc thesis on simulated prosthetic vision, Mediawan (media-server architecture study + Tizen app), and Marusic (Spotify-style player with jam sessions and Android Auto). All on the home page and in `/devlog`.";
+    return "New in 2026: MarwanOS (bootc Linux + Godot shell), Trader (live Alpaca paper-trading bot, https://trader.marwansummakieh.me), Storyroom (realtime Yjs/TipTap novel-writing workspace), Neon Frontier (a single-player RTS in Unity 6 with a downloadable Windows demo), an MSc thesis on simulated prosthetic vision, Mediawan (a self-hosted media server) and Marusic (a web music player with jam sessions). See the home page and `/work`.";
   }
 
   if (normalized.includes("trader") || normalized.includes("trading") || normalized.includes("alpaca")) {
-    return "Trader is an intraday momentum bot for US equities on Alpaca paper trading with server-side bracket orders, a FastAPI dashboard and a backtest engine every rule was validated against. Live: https://trader.marwansummakieh.me — dossier: `/devlog/trader`. Paper only, not financial advice.";
+    return "Trader is a trading research and execution bot that runs ETF strategies on Alpaca paper trading, with a durable order book, a FastAPI dashboard, backtests and walk-forward validation. Live: https://trader.marwansummakieh.me — dossier: `/devlog/trader`. Paper only, not financial advice.";
   }
 
   if (normalized.includes("thesis") || normalized.includes("prosthetic") || normalized.includes("research")) {
@@ -223,7 +223,7 @@ CONTACT_INFO_END`;
   }
 
   if (normalized.includes("game") || normalized.includes("unity") || normalized.includes("vr") || normalized.includes("reel")) {
-    return "Games & VR: Marwan works with Unity, C#, XR Interaction Toolkit, OpenXR, gameplay loops, physics interactions, feedback systems, and shaders. Key projects include Reel Deal/NinjaFishingVR, Real-Time Strategie, and Basketball VR. The most detailed piece is `/devlog/ninja-fishing-vr`.";
+    return "Games & VR: Marwan works with Unity, C#, XR Interaction Toolkit, OpenXR, gameplay loops, physics interactions, feedback systems, and shaders. Key projects include Neon Frontier (a finished RTS with a Windows demo, `/devlog/neon-frontier`), Reel Deal/NinjaFishingVR (`/devlog/ninja-fishing-vr`), and Basketball VR.";
   }
 
   if (normalized.includes("software") || normalized.includes("react") || normalized.includes("next") || normalized.includes("azure") || normalized.includes("cloud") || normalized.includes("backend")) {

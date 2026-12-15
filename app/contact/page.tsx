@@ -4,7 +4,7 @@ import { profileContent } from "@/lib/profile";
 import SectionHead from "@/components/brand/SectionHead";
 
 export const metadata = {
-  title: "Contact | MarwanOS",
+  title: "Contact | Marwan Summakieh",
   description: "Get in touch with Marwan Summakieh — full-stack & systems engineer in Copenhagen.",
 };
 

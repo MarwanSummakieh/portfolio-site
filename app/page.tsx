@@ -8,12 +8,16 @@ import PieceCard from "@/components/brand/PieceCard";
 import SectionHead from "@/components/brand/SectionHead";
 
 const fresh = gameProjects.filter((p) => p.fresh);
-const featuredSlugs = ["marwanos", "storyroom"];
-const featured = featuredSlugs.map((s) => fresh.find((p) => p.slug === s)).filter(Boolean) as typeof fresh;
-const freshRest = fresh.filter((p) => !featuredSlugs.includes(p.slug));
-const backCatalog = ["ninja-fishing-vr", "vibe-opsy", "real-time-strategie"]
-  .map((s) => gameProjects.find((p) => p.slug === s))
-  .filter(Boolean) as typeof gameProjects;
+const pick = (slugs: string[]) =>
+  slugs.map((s) => gameProjects.find((p) => p.slug === s)).filter(Boolean) as typeof gameProjects;
+
+// The home page shows a short, deliberate selection. Everything else lives on /work.
+const featured = pick(["marwanos", "neon-frontier", "storyroom"]);
+const freshRest = pick(["trader", "prosthetic-vision"]);
+const backCatalog = pick(["ninja-fishing-vr", "vibe-opsy", "elden-ring-social-graphs"]);
+
+// Projects a visitor can open or download without cloning anything.
+const tryable = gameProjects.filter((p) => p.links?.some((l) => /^(Live|Download)/.test(l.label)));
 
 const github = profileContent.socials.find((s) => s.label === "GitHub")!;
 
@@ -35,11 +39,10 @@ const marqueeStack = [
 ];
 
 const stats = [
-  { label: "Projects this year", value: String(fresh.length) },
-  { label: "Operating systems", value: "1" },
-  { label: "Live services", value: "1" },
-  { label: "Finished VR games", value: "1" },
-  { label: "Thesis in progress", value: "1" },
+  { label: "Companies I've built for", value: String(profileContent.experiences.length) },
+  { label: "Projects built this year", value: String(fresh.length) },
+  { label: "Live demos and downloads", value: String(tryable.length) },
+  { label: "Human-Centered AI at DTU", value: "MSc" },
 ];
 
 export default function Home() {
@@ -118,7 +121,7 @@ export default function Home() {
 
         {/* stat strip */}
         <div className="relative border-y border-line bg-wall-2/60">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-10 sm:grid-cols-3 sm:px-8 lg:grid-cols-5">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-10 sm:px-8 lg:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label}>
                 <p className="font-display text-4xl font-bold leading-none text-tag sm:text-5xl">{stat.value}</p>
@@ -151,7 +154,7 @@ export default function Home() {
                 What I&apos;m building <span className="marble-text">right now</span>
               </>
             }
-            lede="Six projects I've pushed to GitHub this year: an operating system, a live trading bot, a realtime multiplayer editor, two self-hosted media systems, and my master's thesis on prosthetic vision. All of it is open source."
+            lede="This year's work: a Linux console OS, a finished RTS with a downloadable demo, a realtime multiplayer editor, a paper-trading bot with a live dashboard, and my master's thesis on prosthetic vision. All of it is open source."
           />
         </div>
 
@@ -167,29 +170,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Older projects ────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead
-            eyebrow="earlier"
-            splat="pink"
-            title="Older projects I'm still proud of"
-            lede="A finished Unity VR game, an ML skin-lesion classifier with a 3D retro UI, and an RTS with behaviour-tree AI. The rest — cloud tooling, mobile apps, a Go terminal — is on the work page."
-          />
-          <Link href="/work" className="btn-ghost">
-            All work <ArrowUpRightIcon className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {backCatalog.map((project, i) => (
-            <PieceCard key={project.slug} project={project} index={i} variant="tile" />
-          ))}
-        </div>
-      </section>
-
       {/* ── Experience ───────────────────────────────────────────────── */}
       <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8">
-        <SectionHead eyebrow="experience" splat="violet" title="Where I've worked" />
+        <SectionHead eyebrow="experience" splat="violet" title="Where I've worked and studied" />
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {profileContent.experiences.map((exp) => (
             <article key={exp.company} className="piece flex flex-col p-6">
@@ -214,6 +197,51 @@ export default function Home() {
                 </div>
               </div>
             </article>
+          ))}
+        </div>
+        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+          <article className="piece piece-static p-6 lg:col-span-2">
+            <p className="eyebrow">education</p>
+            <ul className="mt-4 grid gap-5 sm:grid-cols-2">
+              {profileContent.education.map((item) => (
+                <li key={item.school}>
+                  <p className="font-display text-lg font-semibold leading-snug">{item.degree}</p>
+                  <p className="mt-1 text-sm text-chalk-dim">{item.school}</p>
+                  <p className="mt-1 font-mono text-xs text-chalk-mute">{item.period}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
+          <article className="piece piece-static p-6">
+            <p className="eyebrow">languages &amp; certification</p>
+            <p className="mt-4 text-sm leading-6 text-chalk-dim">{profileContent.languages.join(" · ")}</p>
+            <ul className="mt-3 space-y-1">
+              {profileContent.certifications.map((cert) => (
+                <li key={cert} className="text-sm leading-6 text-chalk-dim">
+                  {cert}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      {/* ── Older projects ────────────────────────────────────────────── */}
+      <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHead
+            eyebrow="earlier"
+            splat="pink"
+            title="Older projects I'm still proud of"
+            lede="A finished Unity VR game, an ML skin-lesion classifier with a 3D retro UI, and a network study of Elden Ring lore with a live explorer. The rest, including self-hosted media servers, mobile apps and a Go terminal, is on the work page."
+          />
+          <Link href="/work" className="btn-ghost">
+            All work <ArrowUpRightIcon className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {backCatalog.map((project, i) => (
+            <PieceCard key={project.slug} project={project} index={i} variant="tile" />
           ))}
         </div>
       </section>

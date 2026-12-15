@@ -1,13 +1,12 @@
-import { MetadataRoute } from 'next'
- 
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = 'https://marwansummakieh.com' // TODO: Update with your actual domain
+import { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site";
 
+export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
+      userAgent: "*",
+      allow: "/",
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
-  }
+    sitemap: `${siteUrl}/sitemap.xml`,
+  };
 }

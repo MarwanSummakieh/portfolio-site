@@ -28,19 +28,19 @@ const shelves: { key: ProjectCategory; eyebrow: string; title: string; lede: str
     key: "games",
     eyebrow: "games & vr",
     title: "Games & VR",
-    lede: "A finished VR fishing game, an RTS with behaviour-tree AI, physics-driven VR basketball.",
+    lede: "A finished RTS with a downloadable Windows demo, a finished VR fishing game, and physics-driven VR basketball.",
     splat: "pink",
   },
   {
     key: "research",
     eyebrow: "research",
     title: "Research",
-    lede: "Master's thesis on simulated prosthetic vision, neural nets from scratch, social-graph NLP, multi-agent planning.",
+    lede: "Master's thesis on simulated prosthetic vision, neural nets from scratch, and social-graph NLP.",
     splat: "violet",
   },
 ];
 
-const rank = (p: (typeof gameProjects)[number]) => (p.year ?? 0) * 10 + (p.status === "Live" || p.status === "Released" ? 2 : p.status === "In Production" ? 1 : 0);
+const rank = (p: (typeof gameProjects)[number]) => (p.year ?? 0) * 10 + (p.status === "Live" || p.status === "Released" ? 2 : p.status === "In development" ? 1 : 0);
 const byYear = (a: (typeof gameProjects)[number], b: (typeof gameProjects)[number]) => rank(b) - rank(a);
 
 const WorkPage = () => {
