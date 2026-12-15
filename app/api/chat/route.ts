@@ -206,12 +206,12 @@ Phone: +45 27 29 78 28
 CONTACT_INFO_END`;
   }
 
-  if (normalized.includes("marwanos") || normalized.includes("linux") || normalized.includes("godot") || normalized.includes("bootc") || normalized.includes("os ")) {
-    return "MarwanOS is Marwan's Fedora-based, image-mode Linux distro (bootc / Universal Blue) that boots straight into a controller-driven Godot 4 shell — no desktop, no login, no visible text. Upgrades ship as `bootc upgrade`, undo is `bootc rollback`. Dossier: `/devlog/marwanos`. Source: https://github.com/MarwanSummakieh/MarwanOS";
+  if (normalized.includes("marwanos") || normalized.includes("linux") || normalized.includes("godot") || normalized.includes("yocto") || normalized.includes("os ")) {
+    return "MarwanOS is Marwan's own Linux distro, built with Yocto, that boots straight into a controller-driven Godot 4 shell — no desktop, no login, no visible text. Dossier: `/devlog/marwanos`. Source: https://github.com/MarwanSummakieh/MarwanOS";
   }
 
   if (normalized.includes("new") || normalized.includes("recent") || normalized.includes("latest") || normalized.includes("2026") || normalized.includes("fresh")) {
-    return "New in 2026: MarwanOS (bootc Linux + Godot shell), Trader (live Alpaca paper-trading bot, https://trader.marwansummakieh.me), Storyroom (realtime Yjs/TipTap novel-writing workspace), Neon Frontier (a single-player RTS in Unity 6 with a downloadable Windows demo), an MSc thesis on simulated prosthetic vision, Mediawan (a self-hosted media server) and Marusic (a web music player with jam sessions). See the home page and `/work`.";
+    return "New in 2026: MarwanOS (a Yocto-built Linux + Godot shell), Trader (live Alpaca paper-trading bot, https://trader.marwansummakieh.me), Storyroom (realtime Yjs/TipTap novel-writing workspace), Neon Frontier (a single-player RTS in Unity 6 with a downloadable Windows demo), an MSc thesis on simulated prosthetic vision, Mediawan (a self-hosted media server) and Marusic (a web music player with jam sessions). See the home page and `/work`.";
   }
 
   if (normalized.includes("trader") || normalized.includes("trading") || normalized.includes("alpaca")) {

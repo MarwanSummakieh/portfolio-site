@@ -14,7 +14,7 @@ const shelves: { key: ProjectCategory; eyebrow: string; title: string; lede: str
     key: "systems",
     eyebrow: "operating systems",
     title: "Operating systems",
-    lede: "Image-mode Linux, systemd services, boot pipelines, and a Godot shell built for a TV.",
+    lede: "A custom Linux image, systemd services, boot pipelines, and a Godot shell built for a TV.",
     splat: "tag",
   },
   {

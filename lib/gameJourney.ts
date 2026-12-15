@@ -109,18 +109,18 @@ export const gameProjects: GameProject[] = [
     fresh: true,
     hook: "A Linux distro that boots straight into a controller-driven Godot shell. No desktop, no login, no text.",
     summary:
-      "A Fedora-based, image-mode Linux distribution built on bootc and Universal Blue that cold-boots into a gamepad-navigable gaming shell written in Godot 4. The OS is a container image; every change ships as `bootc upgrade` and every mistake is one `bootc rollback` away.",
+      "A Linux distribution of its own, built with Yocto, that cold-boots into a gamepad-navigable gaming shell written in Godot 4. It runs its own image and kernel, with two system slots and signed offline update bundles.",
     focus:
-      "Owning the whole stack of an appliance OS — kernel args, Plymouth splash, greetd/gamescope session, systemd supervision, udev rules — and drawing the only UI the machine ever shows in a Godot shell built TV-first with controller focus, held-direction repeat, and hotplug player-one detection. Architecture decisions are recorded as ADRs and never relitigated.",
+      "Owning the whole stack of an appliance OS — kernel config, boot splash, graphics session, systemd supervision, udev rules — and drawing the only UI the machine ever shows in a Godot shell built TV-first with controller focus, held-direction repeat, and hotplug player-one detection. Architecture decisions are recorded as ADRs.",
     outcomes: [
-      "Fedora bootc image with atomic upgrade/rollback, built and pushed to GHCR from GitHub Actions",
+      "Custom Yocto image with its own kernel and systemd-boot, designed around A/B system slots and signed update bundles",
       "Godot 4 shell: controller-navigable tile grid, launch seam, settings/info screens, Wi-Fi seam, dev-mode terminal behind a flag",
-      "Silent boot pipeline: custom Plymouth theme, hidden GRUB, no getty on the appliance — text only reachable via journalctl or devmode ssh",
-      "systemd fleet: app scan/launch control, flatpak install units, flight recorder, boot-success watchdog, USB automount, display/window profiles",
+      "Silent boot: straight to the console UI with no desktop, login screen or visible text",
+      "systemd services for app scanning, audio, Bluetooth, downloads, notifications, USB drives and update health checks",
       "Phase 1 contract: Godot shell ↔ Rust library daemon over JSON-RPC/WebSocket so installs survive shell restarts",
-      "12 architecture decision records covering NVIDIA baseline, compositor choice, single-display appliance model, and an in-house Steam client",
+      "Architecture decision records covering NVIDIA baseline, compositor choice, single-display appliance model, and an in-house Steam client",
     ],
-    tech: ["Godot 4", "GDScript", "bootc", "Fedora / Universal Blue", "systemd", "gamescope", "Plymouth", "Bash", "Containerfile", "GitHub Actions"],
+    tech: ["Godot 4", "GDScript", "Python", "Yocto", "systemd", "Xorg", "Bash", "GitHub Actions"],
     image: { src: "/work/marwanos-splash.webp", alt: "MarwanOS boot splash: the PC1 logo above 'Powered by MarwanOS'", center: true },
     links: [
       { label: "GitHub repository", href: "https://github.com/MarwanSummakieh/MarwanOS" },
