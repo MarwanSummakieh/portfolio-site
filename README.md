@@ -4,15 +4,19 @@ Source for Marwan Summakieh's portfolio site: a Next.js app with a project devlo
 
 Live at [marwansummakieh.me](https://marwansummakieh.me) (also served at [marwan-summakieh.vercel.app](https://marwan-summakieh.vercel.app)).
 
-The site is branded around his wildstyle **MARWAN** graffiti piece (`public/brand/marwan-tag.webp`).
+The site is branded around his wildstyle **MARWAN** graffiti piece (`public/brand/marwan-mark.webp`; `marwan-tag.webp` is the untrimmed original).
 
 ## Site map
 
-- `/`: hero with the piece, current work, older projects, experience, contact.
-- `/work`: every project grouped by type (Systems/OS, Software, Games & VR, Research) plus client case files and work history.
-- `/devlog`: one entry per project that has a GitHub link, newest first. `/devlog/[slug]` opens a detail page (focus, milestones, stack, source, media).
+The site has three parts: games, PC1 and work.
+
+- `/`: introduction, the game shelf, PC1, then software, research and where he has worked.
+- `/games`: every game and prototype, each in its own colours.
+- `/pc1`: the console, the engineering problems behind it, and why it is not SteamOS.
+- `/work`: companies, software and research. Games and PC1 are left out on purpose.
+- `/devlog`: all projects by year. `/devlog/[slug]` is the detail page of one project.
 - `/contact`
-- `/software`, `/games`, `/about`, `/projects` and `/tools` redirect to `/work`.
+- `/devlog/pc1` redirects to `/pc1`. `/software`, `/about`, `/projects` and `/tools` redirect to `/work`.
 - An "Ask me anything" assistant drawer backed by `app/api/chat`.
 - `sitemap.ts` and `robots.ts` generate `/sitemap.xml` and `/robots.txt`.
 
@@ -20,17 +24,23 @@ The site is branded around his wildstyle **MARWAN** graffiti piece (`public/bran
 
 All copy is structured data:
 
-- `lib/gameJourney.ts`: `gameProjects`, every project. Fields include `slug`, `category`, `year`, `fresh` (surfaces on the home page), `hook`, `image`, `note` and `links`.
+- `lib/gameJourney.ts`: `gameProjects`, every project. Fields include `slug`, `category`, `year`, `fresh` (this year's work), `hook`, `image`, `note` and `links`.
+- `lib/gameTheme.ts`: the colours and shelf tile of each game.
+- `lib/pc1.ts`: numbers, features, stories and the SteamOS comparison on the PC1 page.
 - `lib/profile.ts`: name, tagline, availability, experience, client case files, contact and socials.
 - `app/api/chat/marwan-context.txt`: the assistant's knowledge. Keep it in sync with `gameJourney.ts` when adding projects.
 
-To add a project: append it to `gameProjects`, set `category` and `year`, and add a GitHub link (that is what lists it in the devlog and sitemap). Optionally set `fresh: true` and add an image under `public/work/`. Devlog URLs use `slug`, not the repository name, so renaming a repository only means updating its link.
+To add a project: append it to `gameProjects`, set `category` and `year`, and add a GitHub or itch.io link (that is what lists it in the devlog and sitemap). The home page shelf and its short texts are in `app/page.tsx`. A new game also needs colours in `lib/gameTheme.ts`. Optionally add an image under `public/work/`; extra images for the detail page go in `imageMap` in `app/devlog/[slug]/page.tsx`. Devlog URLs use `slug`, not the repository name, so renaming a repository only means updating its link.
 
 Copy tone: plain and conversational, no themed jargon.
 
-## Brand system
+## Design
 
-Tokens live in `app/globals.css` (`--tag` neon green, `--violet`, `--pink`, `--peach`, `--sky`, `--chalk`, `--concrete`) and are exposed to Tailwind in `tailwind.config.ts`. Reusable classes: `.piece` (halo and black stroke card), `.sticker`, `.marble` / `.marble-text`, `.outline-text`, `.splat`, `.drips`, `.btn-tag` / `.btn-ghost`, `.chip`. Display type is Bangers, annotations are Permanent Marker, body is Geist. Shared components are in `components/brand/`.
+Classic, simple and dark: a deep plum page with pastels that mean something. Every game has a deep colour and its own pastel, PC1 is periwinkle, and butter marks what you can press.
+
+- Tokens and classes are in `app/globals.css`: `.shell` (page width), `.display` (headings), `.btn` / `.btn-line`, `.link`, `.themed` (a coloured surface; for a game, set its colours with `themeVars(slug)`), `.periwinkle` (PC1) and `.tile` (the shelf).
+- Headings are set in Besley, everything else in Figtree.
+- `components/site/GameShelf.tsx` is laid out like PC1's home screen and works with a mouse, touch, the arrow keys and a gamepad.
 
 ## Tech stack
 
@@ -62,9 +72,9 @@ Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 ## Project layout
 
 ```text
-app/                 routes (home, work, devlog, contact, redirects), sitemap, robots
+app/                 routes (home, games, pc1, work, devlog, contact, redirects), sitemap, robots
 app/api/chat/        assistant route and its context file
-components/          header, footer, chat drawer, theme toggle, brand components
+components/          header, footer, chat drawer, game shelf, PC1 components
 lib/                 structured content (gameJourney.ts, profile.ts) and utils
 public/              brand piece and project images
 ```

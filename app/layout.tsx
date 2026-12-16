@@ -1,36 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Besley, Figtree } from "next/font/google";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ChatDrawer from "@/components/layout/ChatDrawer";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-});
+const besley = Besley({ variable: "--font-besley", subsets: ["latin"] });
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Marwan Summakieh — Full-Stack & Systems Engineer",
+  title: "Marwan Summakieh, Game Developer in Copenhagen",
   description:
-    "Marwan Summakieh ships whole systems: a Linux distro that boots into a controller shell, a finished RTS and a VR game, a realtime multiplayer editor, and a paper-trading bot with a live dashboard. MSc Human-Centered AI @ DTU, Copenhagen.",
+    "Game developer in Copenhagen. Programmer on Detective Rivers, Aphotic and Klub Quest at DADIU, maker of the Unity RTS Neon Frontier, and building PC1, a Linux games console with an interface made in Godot. MSc Human-Centered AI @ DTU.",
   icons: { icon: "/icon.svg" },
   openGraph: {
-    title: "Marwan Summakieh — Full-Stack & Systems Engineer",
-    description: "Full-stack & systems engineer in Copenhagen. Recent work: PC1, Neon Frontier, Storyroom, Trader, and an MSc thesis on prosthetic vision.",
+    title: "Marwan Summakieh, Game Developer in Copenhagen",
+    description: "I make games, and I'm building the console to play them on. Recent work: Detective Rivers, Neon Frontier, Aphotic, Reel Deal, Klub Quest and PC1.",
     url: siteUrl,
     siteName: "Marwan Summakieh",
     type: "website",
@@ -44,9 +31,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} wall font-sans text-chalk antialiased`}>
+      <body className={`${besley.variable} ${figtree.variable} font-sans antialiased`}>
         <SiteHeader />
-        <main className="min-h-screen">{children}</main>
+        <main className="min-h-[70vh]">{children}</main>
         <SiteFooter />
         <ChatDrawer />
       </body>

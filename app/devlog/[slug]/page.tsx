@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon, ArrowUpRightIcon } from "@heroicons/react/24/outline";
-import { gameProjects } from "@/lib/gameJourney";
-import StatusSticker from "@/components/brand/StatusSticker";
+import { gameProjects, listedProjects } from "@/lib/gameJourney";
+import { themeVars } from "@/lib/gameTheme";
+import { projectHref, splitLinks } from "@/lib/projects";
 
 const imageMap: Record<string, { src: string; alt: string }[]> = {
   "ninja-fishing-vr": [
@@ -11,26 +11,43 @@ const imageMap: Record<string, { src: string; alt: string }[]> = {
     { src: "/reel-deal/reel-deal-table-loop.webp", alt: "Reel Deal gameplay table scene" },
     { src: "/reel-deal/reel-deal-watch-ui.webp", alt: "Reel Deal wristwatch interface" },
   ],
-  pc1: [{ src: "/work/pc1-splash.webp", alt: "The PC1 logo from the boot splash, pale blue on a dark background" }],
+  "detective-rivers": [
+    { src: "/work/rivers-dialogue.webp", alt: "A conversation with Irwin McClain, a suspect in a fox mask, with the dialogue box below him" },
+    { src: "/work/rivers-menu.webp", alt: "The main menu, laid out on a desk: a book for settings, papers for play and a lamp for quit" },
+    { src: "/work/rivers-kaleidoscope.webp", alt: "The kaleidoscope, where clues and statements on two rings are combined into a question" },
+    { src: "/work/rivers-clue.webp", alt: "Inspecting a note on a table, with a card describing the clue and a clock showing the time it costs" },
+    { src: "/work/rivers-lounge.webp", alt: "The detective standing over the covered body in the lounge carriage" },
+    { src: "/work/rivers-deck.webp", alt: "The detective smoking on the open side of the train at sunset, with the sea behind him" },
+  ],
+  aphotic: [
+    { src: "/work/aphotic-swim.webp", alt: "The diver swimming backwards with her flashlight pointing the other way" },
+    { src: "/work/aphotic-monster.webp", alt: "A huge sea creature with open jaws above the diver" },
+    { src: "/work/aphotic-cave.webp", alt: "The diver swimming past kelp and rock formations" },
+    { src: "/work/aphotic-vent.webp", alt: "A hydrothermal vent in the Unity editor, with the area it pushes the diver through drawn as lines" },
+  ],
+  "klub-quest": [
+    { src: "/work/klub-quest-run.webp", alt: "A crowd of friends running down a neon street, with the score and combo at the top" },
+    { src: "/work/klub-quest-start.webp", alt: "The start of a run, with one friend ahead in the next lane" },
+    { src: "/work/klub-quest-obstacles.webp", alt: "The obstacles: bikes, a pram, a hydrant, a bin and a bench" },
+    { src: "/work/klub-quest-editor.webp", alt: "The level in the Unity editor, with the three lanes and the beats marked along them" },
+  ],
+  "murder-most-inconvenient": [
+    { src: "/work/murder-carriage.webp", alt: "The detective walking down a train carriage, seen with the follow camera" },
+    { src: "/work/murder-lounge.webp", alt: "Side view of the lounge carriage with a suspect seated at a table" },
+    { src: "/work/murder-notebook.webp", alt: "The detective's notebook with filters, a list of testimony and a note field" },
+    { src: "/work/murder-exterior.webp", alt: "The carnival train from outside, with a circus tent and ferris wheel behind it" },
+  ],
   "neon-frontier": [
     { src: "/work/neon-frontier.webp", alt: "Neon Frontier: the Vanguard starting base with the command console and minimap" },
     { src: "/work/neon-frontier-combat.webp", alt: "Neon Frontier: tank combat near a river crossing" },
     { src: "/work/neon-frontier-airfield.webp", alt: "Neon Frontier: four aircraft parked on their pads beside the airfield runway" },
   ],
-  storyroom: [{ src: "/work/storyroom.webp", alt: "Storyroom workspace — manuscript editor, story bible and scene chat" }],
+  storyroom: [{ src: "/work/storyroom-editor.webp", alt: "The Storyroom workspace with the manuscript editor, story bible and scene chat" }],
 };
 
-const categoryLabel = {
-  systems: "Operating system",
-  software: "Software",
-  games: "Games & VR",
-  research: "Research",
-} as const;
-
+// PC1 has its own page; next.config.ts redirects /devlog/pc1 there.
 export function generateStaticParams() {
-  return gameProjects
-    .filter((project) => project.links?.some((link) => link.href.includes("github.com")))
-    .map((project) => ({ slug: project.slug }));
+  return listedProjects.filter((p) => p.slug !== "pc1").map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -42,88 +59,84 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-const ProjectPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = gameProjects.find((item) => item.slug === slug);
   if (!project) notFound();
 
-  const githubLinks = project.links?.filter((link) => link.href.includes("github.com")) ?? [];
-  const otherLinks = project.links?.filter((link) => !link.href.includes("github.com")) ?? [];
-  const media = imageMap[project.slug] ?? [];
-  const idx = gameProjects.findIndex((p) => p.slug === slug);
-  const siblings = gameProjects.filter((p) => p.slug !== slug && (p.category ?? "games") === (project.category ?? "games")).slice(0, 3);
+  const isGame = project.category === "games";
+  const { play, source } = splitLinks(project);
+  const media = (imageMap[slug] ?? []).filter((image) => image.src !== project.image?.src);
+  const related = gameProjects.filter((p) => p.slug !== slug && p.category === project.category).slice(0, 4);
 
   return (
-    <div className="text-chalk">
-      <section className="drips bricks relative overflow-hidden border-b border-line">
-        <span aria-hidden className="splat -top-16 left-[8%] h-56 w-80" style={{ background: "rgba(109, 92, 255, 0.5)" }} />
-        <span aria-hidden className="splat right-[4%] top-0 h-48 w-64" style={{ background: "rgba(80, 227, 128, 0.4)" }} />
-        <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8">
-          <Link href="/devlog" className="inline-flex items-center gap-2 text-sm text-chalk-mute transition hover:text-tag">
-            <ArrowLeftIcon className="h-4 w-4" /> back to the devlog
-          </Link>
-          <div className="mt-6 flex flex-wrap items-center gap-2.5">
-            <StatusSticker status={project.status} />
-            {project.category && <span className="sticker">{categoryLabel[project.category]}</span>}
-            {project.year && <span className="sticker sticker-peach">{project.year}</span>}
+    <>
+      <section className={isGame ? "themed" : ""} style={isGame ? themeVars(slug) : undefined}>
+        <div className="shell grid gap-x-12 gap-y-6 pb-12 pt-10 sm:pt-14 lg:grid-cols-[6fr,6fr]">
+          <div>
+            <h1 className="display text-4xl sm:text-6xl">{project.title}</h1>
+            <p className={`mt-4 text-sm font-semibold ${isGame ? "text-[color:var(--accent)]" : "text-cream-mute"}`}>
+              {project.status}, {project.year}
+            </p>
           </div>
-          <h1 className="font-display mt-5 max-w-5xl text-5xl font-bold leading-[1.02] sm:text-7xl">{project.title}</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-chalk-dim">{project.summary}</p>
-          {project.note && <p className="mt-3 text-sm italic text-peach">* {project.note}</p>}
-          <div className="mt-8 flex flex-wrap gap-3">
-            {otherLinks.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="btn-tag">
-                {link.label} <ArrowUpRightIcon className="h-4 w-4" />
-              </a>
-            ))}
-            {githubLinks.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                {link.label} <ArrowUpRightIcon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 pt-16 sm:px-8 lg:grid-cols-[0.72fr,1.28fr]">
-        <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
-          <div className="piece piece-static p-5">
-            <p className="eyebrow">stack</p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {project.tech.map((tech) => (
-                <span key={tech} className="chip">
-                  {tech}
-                </span>
+          <div className="lg:pt-2">
+            <p className="max-w-[62ch] text-lg leading-8">{project.summary}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              {[...play, ...source].map((link, i) => (
+                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={i === 0 ? "btn" : "btn-line"}>
+                  {link.label.replace("GitHub repository", "Source on GitHub")}
+                </a>
               ))}
             </div>
-            <dl className="mt-6 space-y-3 border-t border-line pt-4 text-sm">
-              <div className="flex items-center justify-between gap-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-chalk-mute">status</dt>
-                <dd className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-tag">{project.status}</dd>
-              </div>
-              <div className="flex items-center justify-between gap-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-chalk-mute">source</dt>
-                <dd className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">{githubLinks.length ? "GitHub" : "private"}</dd>
-              </div>
-              <div className="flex items-center justify-between gap-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-chalk-mute">no.</dt>
-                <dd className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">{String(idx + 1).padStart(2, "0")}</dd>
-              </div>
-            </dl>
           </div>
+        </div>
+        {project.image && (
+          <div className="shell pb-12">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              width={1600}
+              height={900}
+              priority
+              sizes="(min-width: 1344px) 1280px, 100vw"
+              className="h-auto w-full rounded-2xl"
+            />
+          </div>
+        )}
+      </section>
 
-          {siblings.length > 0 && (
+      <section className="shell grid gap-x-14 gap-y-12 pb-20 pt-16 lg:grid-cols-[8fr,4fr]">
+        <div>
+          <h2 className="display text-3xl">{isGame ? "My part" : "The idea"}</h2>
+          <p className="mt-5 max-w-[62ch] text-xl leading-9">{project.focus}</p>
+          <h2 className="display mt-14 text-3xl">{isGame ? "What I worked on" : "What it does"}</h2>
+          <ul className="mt-6 divide-y divide-line border-y border-line">
+            {project.outcomes.map((outcome) => (
+              <li key={outcome} className="py-4 text-base leading-7">
+                {outcome}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <aside className="space-y-8 text-base leading-7">
+          <div>
+            <h2 className="font-bold">Made with</h2>
+            <p className="mt-1.5 text-cream-dim">{project.tech.join(", ")}</p>
+          </div>
+          {project.note && (
             <div>
-              <p className="eyebrow">related</p>
-              <ul className="mt-3 space-y-1">
-                {siblings.map((s) => (
-                  <li key={s.slug}>
-                    <Link
-                      href={`/devlog/${s.slug}`}
-                      className="flex items-baseline justify-between gap-3 rounded-lg px-3 py-2 text-chalk-dim transition hover:bg-white/[0.04] hover:text-tag"
-                    >
-                      <span className="font-display text-lg font-semibold leading-tight">{s.title}</span>
-                      <span className="font-mono text-xs text-chalk-mute">{s.year}</span>
+              <h2 className="font-bold">Good to know</h2>
+              <p className="mt-1.5 text-cream-dim">{project.note}</p>
+            </div>
+          )}
+          {related.length > 0 && (
+            <div>
+              <h2 className="font-bold">{isGame ? "More games" : "More like this"}</h2>
+              <ul className="mt-1.5 space-y-1.5">
+                {related.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={projectHref(p.slug)} className="link">
+                      {p.title}
                     </Link>
                   </li>
                 ))}
@@ -131,41 +144,22 @@ const ProjectPage = async ({ params }: { params: Promise<{ slug: string }> }) =>
             </div>
           )}
         </aside>
-
-        <div className="space-y-10">
-          {media.length > 0 && (
-            <div className="grid gap-5">
-              {media.map((image, index) => (
-                <div
-                  key={image.src}
-                  className={`piece piece-static relative overflow-hidden ${index === 0 ? "aspect-[16/9]" : "aspect-[16/10]"}`}
-                >
-                  <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
-                </div>
-              ))}
-            </div>
-          )}
-
-          <section className="piece piece-static p-6 sm:p-8">
-            <p className="sticker sticker-pink">focus</p>
-            <p className="mt-5 text-lg leading-8 text-chalk">{project.focus}</p>
-          </section>
-
-          <section>
-            <p className="sticker sticker-sky">milestones</p>
-            <ol className="mt-6 grid gap-4 md:grid-cols-2">
-              {project.outcomes.map((outcome, index) => (
-                <li key={outcome} className="rounded-xl border border-line bg-white/[0.02] p-4 transition hover:border-[rgba(80,227,128,0.3)]">
-                  <p className="font-mono text-sm font-semibold text-tag">{String(index + 1).padStart(2, "0")}</p>
-                  <p className="mt-1.5 text-sm leading-6 text-chalk-dim">{outcome}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        </div>
       </section>
-    </div>
-  );
-};
 
-export default ProjectPage;
+      {media.length > 0 && (
+        <section className="shell pb-24" aria-label="Pictures">
+          <ul className="grid gap-x-6 gap-y-9 sm:grid-cols-2">
+            {media.map((image, i) => (
+              <li key={image.src} className={media.length % 2 === 1 && i === 0 ? "sm:col-span-2" : ""}>
+                <div className="relative aspect-video overflow-hidden rounded-xl bg-tint">
+                  <Image src={image.src} alt="" fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </div>
+                <p className="mt-3 max-w-[70ch] text-sm leading-6 text-cream-mute">{image.alt}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}

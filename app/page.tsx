@@ -1,281 +1,172 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownIcon, ArrowUpRightIcon } from "@heroicons/react/24/outline";
-import { FaGithub } from "react-icons/fa";
-import { gameProjects } from "@/lib/gameJourney";
+import GameShelf, { type ShelfGame } from "@/components/site/GameShelf";
+import Pc1Home from "@/components/pc1/Pc1Home";
 import { profileContent } from "@/lib/profile";
-import PieceCard from "@/components/brand/PieceCard";
-import SectionHead from "@/components/brand/SectionHead";
+import { findProject, projectHref } from "@/lib/projects";
 
-const fresh = gameProjects.filter((p) => p.fresh);
-const pick = (slugs: string[]) =>
-  slugs.map((s) => gameProjects.find((p) => p.slug === s)).filter(Boolean) as typeof gameProjects;
+const shelf: ShelfGame[] = [
+  {
+    slug: "detective-rivers",
+    title: "Detective Rivers",
+    facts: "Graduation game, DADIU 2026",
+    about: "A murder mystery on a train, made by a team of 16. Search the carriages, question the suspects and accuse someone before time runs out.",
+    mine: "I programmed the conversations: the dialogue with its voice lines, the dial you choose questions with, and parts of the menus.",
+    image: { src: "/work/rivers-deck.webp", alt: "The detective smoking on the open side of the train at sunset, with the sea behind him" },
+    action: { label: "Download on itch.io", href: "https://rattic-games.itch.io/detective-rivers-the-final-act" },
+  },
+  {
+    slug: "neon-frontier",
+    title: "Neon Frontier",
+    facts: "My own game, 2026",
+    about: "A real-time strategy game for one player, with two factions and 52 kinds of units and buildings. The Windows demo is free.",
+    mine: "I programmed the whole match, from the first building to victory: economy, production, fog of war, aircraft and opponents at three difficulty levels.",
+    image: { src: "/work/neon-frontier.webp", alt: "A base in Neon Frontier with the command console and minimap along the bottom", position: "center top" },
+    action: { label: "Download the demo", href: "https://github.com/MarwanSummakieh/neon-frontier/releases/latest" },
+  },
+  {
+    slug: "aphotic",
+    title: "Aphotic",
+    facts: "Vertical slice, DADIU 2026",
+    about: "Underwater horror in 2.5D, made by a team of 16. Your light shows you the way, and shows the monster where you are.",
+    mine: "I programmed the swimming and the underwater vents, and was one of three writers on the story.",
+    image: { src: "/work/aphotic-swim.webp", alt: "The diver swimming backwards through murky water with her flashlight pointing the other way", position: "62% center" },
+    action: { label: "Download on itch.io", href: "https://rattic-games.itch.io/aphotic" },
+  },
+  {
+    slug: "ninja-fishing-vr",
+    title: "Reel Deal",
+    facts: "VR, DTU 2026",
+    about: "A VR fishing game made in 13 weeks by a student group. Catch a fish, slice it with a katana, sell it and upgrade your gear.",
+    mine: "I was the main programmer on hooking the fish, built the tutorial, and worked on the wristwatch that holds the shop and your collection.",
+    image: { src: "/reel-deal/reel-deal-slicing.webp", alt: "Slicing a large fish with a katana on a fishing boat" },
+    action: { label: "Source on GitHub", href: "https://github.com/MarwanSummakieh/ReelDeal" },
+  },
+  {
+    slug: "klub-quest",
+    title: "Klub Quest",
+    facts: "Game jam, DADIU 2026",
+    about: "A rhythm runner about gathering the boys on the way to the club. It plays in your browser.",
+    mine: "I programmed the lane switching, the scoring on the beat, and the music that grows with every friend you pick up.",
+    image: { src: "/work/klub-quest-run.webp", alt: "A crowd of friends running down a neon street, with the score and combo at the top" },
+    action: { label: "Play on itch.io", href: "https://rattic-games.itch.io/klubquest" },
+  },
+  {
+    slug: "murder-most-inconvenient",
+    title: "Murder Most Inconvenient",
+    facts: "Prototype, 2026",
+    about: "A detective prototype on a carnival train, made by two developers. Question three suspects, then accuse one. Get it wrong and the case stays open.",
+    mine: "I made the train you walk through, the camera, and the first version of the notebook.",
+    image: { src: "/work/murder-carriage.webp", alt: "The detective walking down a train carriage with pink sofas and carnival bunting" },
+    action: { label: "Source on GitHub", href: "https://github.com/MarwanSummakieh/murder-most-inconvenient" },
+  },
+];
 
-// The home page shows a short, deliberate selection. Everything else lives on /work.
-const featured = pick(["pc1", "neon-frontier", "storyroom"]);
-const freshRest = pick(["trader", "prosthetic-vision"]);
-const backCatalog = pick(["ninja-fishing-vr", "vibe-opsy", "elden-ring-social-graphs"]);
-
-// Projects a visitor can open or download without cloning anything.
-const tryable = gameProjects.filter((p) => p.links?.some((l) => /^(Live|Download)/.test(l.label)));
+const software = [
+  { slug: "trader", line: "A bot that trades funds and crypto day and night, with paper money. You can watch its dashboard live." },
+  { slug: "storyroom", line: "Write a novel together, live, in the same scene." },
+  { slug: "prosthetic-vision", line: "My master's thesis: what a retinal implant could show you as you walk through a building." },
+];
 
 const github = profileContent.socials.find((s) => s.label === "GitHub")!;
 
-const marqueeStack = [
-  "TypeScript",
-  "Python",
-  "Node.js",
-  "Go",
-  "Godot 4",
-  "Unity",
-  "Next.js",
-  "React",
-  "Docker",
-  "Azure",
-  "PyTorch",
-  "Postgres",
-  "Kotlin",
-  "systemd",
-];
-
-const stats = [
-  { label: "Companies I've built for", value: String(profileContent.experiences.length) },
-  { label: "Projects built this year", value: String(fresh.length) },
-  { label: "Live demos and downloads", value: String(tryable.length) },
-  { label: "Human-Centered AI at DTU", value: "MSc" },
-];
-
 export default function Home() {
   return (
-    <div className="text-chalk">
-      {/* ── Hero ─────────────────────────────── */}
-      <section className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <span className="splat left-[4%] top-[6%] h-72 w-96" style={{ background: "rgba(109, 92, 255, 0.55)" }} />
-          <span className="splat right-[2%] top-[14%] h-64 w-80" style={{ background: "rgba(80, 227, 128, 0.4)" }} />
-          <span className="splat bottom-[0%] left-[38%] h-56 w-80" style={{ background: "rgba(255, 77, 141, 0.3)" }} />
-        </div>
-
-        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:pb-24">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="sticker sticker-tag">
-              <span aria-hidden className="relative inline-flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-current" />
-              </span>
-              open to work
-            </span>
-            <span className="sticker">Copenhagen · DK</span>
-            <span className="sticker">MSc Human-Centered AI @ DTU</span>
-          </div>
-
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1.1fr,0.9fr]">
-            <div>
-              <p className="eyebrow">full-stack &amp; systems engineer</p>
-              <h1 className="font-display mt-4 text-5xl font-bold leading-[1.02] sm:text-7xl lg:text-8xl">
-                I build <span className="marble-text">whole systems.</span>
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-chalk-dim">{profileContent.tagline}</p>
-
-              <div className="mt-9 flex flex-wrap gap-3.5">
-                <a href="#fresh" className="btn-tag">
-                  What I&apos;m building <ArrowDownIcon className="h-4 w-4" />
-                </a>
-                <a href={github.href} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                  <FaGithub className="h-4 w-4" /> GitHub
-                </a>
-                <Link href="/contact" className="btn-ghost">
-                  Contact
-                </Link>
-              </div>
-
-              <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-chalk-mute">
-                TypeScript · Python · Node · Godot · Unity · Docker · Azure
-              </p>
-            </div>
-
-            {/* brand piece */}
-            <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-              <div
-                aria-hidden
-                className="absolute -inset-8 rounded-full opacity-60 blur-3xl"
-                style={{
-                  background:
-                    "radial-gradient(50% 50% at 50% 45%, rgba(80, 227, 128, 0.16), transparent 70%), radial-gradient(60% 45% at 30% 70%, rgba(109, 92, 255, 0.18), transparent 70%)",
-                }}
-              />
-              <Image
-                src="/brand/marwan-tag.webp"
-                alt="MARWAN — wildstyle graffiti piece"
-                width={1404}
-                height={489}
-                priority
-                className="relative w-full animate-float drop-shadow-[0_24px_40px_rgba(0,0,0,0.65)]"
-              />
-              <p className="relative mt-2 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-chalk-mute">
-                — the name on the wall since day one
-              </p>
-            </div>
+    <>
+      <section className="shell grid items-center gap-x-12 gap-y-7 pb-6 pt-6 sm:pt-10 lg:grid-cols-[7fr,5fr]">
+        <div>
+          <h1 className="display text-[2.1rem] sm:text-5xl xl:text-[3.4rem]">I make games, and I&apos;m building the console to play them on.</h1>
+          <p className="mt-5 max-w-[58ch] text-lg leading-8 text-cream-dim">
+            I&apos;m Marwan Summakieh, a game developer in Copenhagen. This year I made three games with a team of 16 at DADIU and released a strategy
+            game of my own. I&apos;m open to jobs in gameplay, UI and tools.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/contact" className="btn">
+              Contact me
+            </Link>
+            <a href={github.href} target="_blank" rel="noopener noreferrer" className="btn-line">
+              GitHub
+            </a>
           </div>
         </div>
+        <Image
+          src="/brand/marwan-mark.webp"
+          alt="MARWAN, a wildstyle graffiti piece"
+          width={1214}
+          height={402}
+          priority
+          sizes="(min-width: 1024px) 40vw, 90vw"
+          className="order-first w-full max-w-[20rem] lg:order-none lg:max-w-none"
+        />
+      </section>
 
-        {/* stat strip */}
-        <div className="relative border-y border-line bg-wall-2/60">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-10 sm:px-8 lg:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <p className="font-display text-4xl font-bold leading-none text-tag sm:text-5xl">{stat.value}</p>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-chalk-mute">{stat.label}</p>
-              </div>
-            ))}
+      <section className="shell pb-20" aria-label="Games">
+        <GameShelf games={shelf} />
+        <p className="mt-6 text-base">
+          <Link href="/games" className="link font-semibold">
+            All games and prototypes
+          </Link>
+        </p>
+      </section>
+
+      <section id="pc1" className="themed periwinkle">
+        <div className="shell py-20 sm:py-24">
+          <div className="grid gap-x-12 gap-y-5 lg:grid-cols-2 lg:items-end">
+            <h2 className="display text-4xl sm:text-5xl">PC1 is a games console I&apos;m making from a PC</h2>
+            <p className="max-w-[58ch] text-lg leading-8 text-cream-dim">
+              It starts straight into an interface I built in Godot, on a Linux system of its own. You install games, play, browse the web and manage files
+              with a controller, and never see a desktop.
+            </p>
           </div>
-        </div>
-
-        {/* stack marquee */}
-        <div className="marquee-mask overflow-hidden border-b border-line py-5" aria-hidden>
-          <div className="marquee-track gap-10">
-            {[...marqueeStack, ...marqueeStack].map((tool, i) => (
-              <span key={`${tool}-${i}`} className="flex items-center gap-10 font-mono text-sm uppercase tracking-[0.2em] text-chalk-mute">
-                {tool}
-                <span className="h-1 w-1 rounded-full bg-[rgba(80,227,128,0.7)]" />
-              </span>
-            ))}
+          <div className="mt-10">
+            <Pc1Home />
+          </div>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/pc1" className="btn">
+              See how PC1 works
+            </Link>
+            <Link href="/pc1#why-not-steamos" className="btn-line">
+              Why not SteamOS?
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* ── Current work ─────────────────────────────────────────────── */}
-      <section id="fresh" className="relative scroll-mt-24">
-        <div className="mx-auto max-w-7xl px-5 pt-24 sm:px-8">
-          <SectionHead
-            eyebrow="2026"
-            title={
-              <>
-                What I&apos;m building <span className="marble-text">right now</span>
-              </>
-            }
-            lede="This year's work: a Linux console OS, a finished RTS with a downloadable demo, a realtime multiplayer editor, a paper-trading bot with a live dashboard, and my master's thesis on prosthetic vision. All of it is open source."
-          />
-        </div>
-
-        <div className="mx-auto max-w-7xl space-y-8 px-5 pt-14 sm:px-8">
-          {featured.map((project, i) => (
-            <PieceCard key={project.slug} project={project} index={i} variant="wide" />
-          ))}
-          <div className="grid gap-6 pt-2 md:grid-cols-2">
-            {freshRest.map((project, i) => (
-              <PieceCard key={project.slug} project={project} index={i + 2} variant="tile" showTech={6} />
+      <section className="shell grid gap-x-16 gap-y-16 py-20 sm:py-24 lg:grid-cols-2">
+        <div>
+          <h2 className="display text-3xl sm:text-4xl">Software and research</h2>
+          <ul className="mt-8">
+            {software.map(({ slug, line }) => (
+              <li key={slug} className="border-t border-line py-5">
+                <h3 className="text-lg font-bold">
+                  <Link href={projectHref(slug)} className="link">
+                    {findProject(slug).title}
+                  </Link>
+                </h3>
+                <p className="mt-1.5 max-w-[52ch] text-base leading-7 text-cream-dim">{line}</p>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Experience ───────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8">
-        <SectionHead eyebrow="experience" splat="violet" title="Where I've worked and studied" />
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {profileContent.experiences.map((exp) => (
-            <article key={exp.company} className="piece flex flex-col p-6">
-              <p className="font-mono text-xs text-chalk-mute">{exp.period}</p>
-              <h3 className="font-display mt-2 text-2xl font-semibold leading-snug">{exp.company}</h3>
-              <p className="mt-1.5 text-sm font-medium text-tag">{exp.role}</p>
-              <p className="mt-4 text-sm leading-6 text-chalk-dim">{exp.summary}</p>
-              <ul className="mt-4 space-y-2">
-                {exp.contributions.slice(0, 2).map((c) => (
-                  <li key={c} className="border-l border-line-strong pl-3 text-xs leading-5 text-chalk-mute">
-                    {c}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto pt-5">
-                <div className="flex flex-wrap gap-1.5">
-                  {exp.tech.slice(0, 5).map((t) => (
-                    <span key={t} className="chip">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="mt-6 grid gap-6 lg:grid-cols-3">
-          <article className="piece piece-static p-6 lg:col-span-2">
-            <p className="eyebrow">education</p>
-            <ul className="mt-4 grid gap-5 sm:grid-cols-2">
-              {profileContent.education.map((item) => (
-                <li key={item.school}>
-                  <p className="font-display text-lg font-semibold leading-snug">{item.degree}</p>
-                  <p className="mt-1 text-sm text-chalk-dim">{item.school}</p>
-                  <p className="mt-1 font-mono text-xs text-chalk-mute">{item.period}</p>
-                </li>
-              ))}
-            </ul>
-          </article>
-          <article className="piece piece-static p-6">
-            <p className="eyebrow">languages &amp; certification</p>
-            <p className="mt-4 text-sm leading-6 text-chalk-dim">{profileContent.languages.join(" · ")}</p>
-            <ul className="mt-3 space-y-1">
-              {profileContent.certifications.map((cert) => (
-                <li key={cert} className="text-sm leading-6 text-chalk-dim">
-                  {cert}
-                </li>
-              ))}
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      {/* ── Older projects ────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead
-            eyebrow="earlier"
-            splat="pink"
-            title="Older projects I'm still proud of"
-            lede="A finished Unity VR game, an ML skin-lesion classifier with a 3D retro UI, and a network study of Elden Ring lore with a live explorer. The rest, including self-hosted media servers, mobile apps and a Go terminal, is on the work page."
-          />
-          <Link href="/work" className="btn-ghost">
-            All work <ArrowUpRightIcon className="h-4 w-4" />
+          </ul>
+          <Link href="/work" className="btn mt-4">
+            See all work
           </Link>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {backCatalog.map((project, i) => (
-            <PieceCard key={project.slug} project={project} index={i} variant="tile" />
-          ))}
+        <div>
+          <h2 className="display text-3xl sm:text-4xl">Where I&apos;ve worked and studied</h2>
+          <dl className="mt-8">
+            {[
+              ...profileContent.experiences.map((e) => ({ name: e.company, what: e.role, when: e.period })),
+              ...profileContent.education.map((e) => ({ name: e.school, what: e.degree, when: e.period })),
+            ].map((row) => (
+              <div key={row.name} className="grid gap-x-6 gap-y-1 border-t border-line py-4 sm:grid-cols-[1fr,auto]">
+                <dt className="text-lg font-bold">{row.name}</dt>
+                <dd className="text-sm text-cream-mute sm:pt-1">{row.when}</dd>
+                <dd className="text-base text-cream-dim sm:col-span-2">{row.what}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
-
-      {/* ── Contact band ────────────────────────────────────────────── */}
-      <section className="mx-auto max-w-7xl px-5 pt-28 sm:px-8">
-        <div className="piece piece-static relative overflow-hidden">
-          <div
-            aria-hidden
-            className="marble absolute inset-0 opacity-[0.14]"
-            style={{ backgroundSize: "200% 200%", animation: "marble-drift 14s ease-in-out infinite alternate" }}
-          />
-          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,transparent_0,rgba(10,10,12,0.88)_72%)]" />
-          <div className="relative grid items-center gap-8 p-8 sm:p-14 lg:grid-cols-[1fr,auto]">
-            <div>
-              <p className="sticker sticker-tag">get in touch</p>
-              <h2 className="font-display mt-5 text-4xl font-bold leading-[1.02] sm:text-6xl">
-                Want to work together?
-              </h2>
-              <p className="mt-4 max-w-xl text-base leading-7 text-chalk-dim">
-                {profileContent.availability} Email is the fastest way to reach me, and all my code is on GitHub.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3.5">
-              <Link href="/contact" className="btn-tag">
-                Contact
-              </Link>
-              <a href={github.href} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                <FaGithub className="h-4 w-4" /> GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

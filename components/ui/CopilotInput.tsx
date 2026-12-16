@@ -13,10 +13,10 @@ interface CopilotInputProps {
 
 // Sample relevant prompts about Marwan
 const samplePrompts = [
-    "Summarize the software sector.",
-    "Show me the game development projects.",
-    "Which repo contracts are strongest?",
-    "How can I contact Marwan?",
+  "Which games has Marwan made?",
+  "What is PC1?",
+  "What did he program on Detective Rivers?",
+  "How can I contact Marwan?",
 ];
 
 const CopilotInput: React.FC<CopilotInputProps> = ({
@@ -50,7 +50,7 @@ const CopilotInput: React.FC<CopilotInputProps> = ({
 
   return (
     <div
-      className="flex w-full items-center gap-2 rounded-full border border-line-strong bg-wall py-1.5 pl-5 pr-1.5 transition focus-within:border-[rgba(80,227,128,0.5)] focus-within:shadow-[0_0_0_3px_rgba(80,227,128,0.12)]"
+      className="flex w-full items-center gap-2 rounded-lg bg-tint py-1.5 pl-4 pr-1.5 ring-1 ring-cream/40 focus-within:ring-2 focus-within:ring-cream"
       aria-busy={isLoading}
     >
       {/* Input Field */}
@@ -59,8 +59,8 @@ const CopilotInput: React.FC<CopilotInputProps> = ({
         value={value}
         onChange={onChange}
         onKeyPress={onKeyPress}
-        placeholder="Transmit query..."
-        className="min-w-0 flex-1 bg-transparent py-1.5 text-base text-chalk placeholder-white/30 focus:outline-none"
+        placeholder="Ask a question"
+        className="min-w-0 flex-1 bg-transparent py-1.5 text-base placeholder:text-cream-mute focus:outline-none"
         aria-label="Chat input"
         disabled={isLoading}
       />
@@ -68,7 +68,7 @@ const CopilotInput: React.FC<CopilotInputProps> = ({
       {/* Sparkles suggestion button */}
       <button
         onClick={handleSparkleClick}
-        className="flex-shrink-0 rounded-full p-2 text-chalk-mute transition-colors hover:bg-white/[0.06] hover:text-tag"
+        className="flex-shrink-0 rounded-md p-2 transition-colors hover:bg-tint"
         aria-label="Suggest a prompt"
         disabled={isLoading}
       >
@@ -79,11 +79,11 @@ const CopilotInput: React.FC<CopilotInputProps> = ({
       <button
         onClick={onSubmit}
         disabled={isSendDisabled}
-        className="flex shrink-0 items-center justify-center rounded-full bg-tag p-2.5 text-ink transition-all hover:bg-[#6cf094] disabled:bg-concrete-2 disabled:text-chalk-mute disabled:opacity-60"
+        className="flex shrink-0 items-center justify-center rounded-md bg-butter p-2.5 text-page transition-opacity disabled:opacity-40"
         aria-label="Send message"
       >
         {isLoading ? (
-          <span className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-black/50 border-t-transparent" />
+          <span className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-page/60 border-t-transparent" />
         ) : (
           <PaperAirplaneIcon className="h-5 w-5" />
         )}

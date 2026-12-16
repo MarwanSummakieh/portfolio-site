@@ -1,168 +1,124 @@
+import Image from "next/image";
 import Link from "next/link";
-import { gameProjects, type ProjectCategory } from "@/lib/gameJourney";
+import ProjectRow from "@/components/site/ProjectRow";
+import { gameProjects } from "@/lib/gameJourney";
 import { profileContent } from "@/lib/profile";
-import PieceCard from "@/components/brand/PieceCard";
-import SectionHead from "@/components/brand/SectionHead";
 
 export const metadata = {
   title: "Work | Marwan Summakieh",
-  description: "Everything Marwan Summakieh has built: operating systems, software, games & VR, and research.",
+  description: "Software, research and company work by Marwan Summakieh: the trading bot Trader, web platforms, cloud tools, a realtime writing app and an MSc thesis.",
 };
 
-const shelves: { key: ProjectCategory; eyebrow: string; title: string; lede: string; splat: "tag" | "violet" | "pink" | "peach" | "sky" }[] = [
-  {
-    key: "systems",
-    eyebrow: "operating systems",
-    title: "Operating systems",
-    lede: "A custom Linux image, systemd services, boot pipelines, and a Godot shell built for a TV.",
-    splat: "tag",
-  },
-  {
-    key: "software",
-    eyebrow: "software",
-    title: "Software",
-    lede: "Realtime editors, trading bots, media servers, mobile apps, cloud automation — things people actually run.",
-    splat: "sky",
-  },
-  {
-    key: "games",
-    eyebrow: "games & vr",
-    title: "Games & VR",
-    lede: "A finished RTS with a downloadable Windows demo, a finished VR fishing game, and physics-driven VR basketball.",
-    splat: "pink",
-  },
-  {
-    key: "research",
-    eyebrow: "research",
-    title: "Research",
-    lede: "Master's thesis on simulated prosthetic vision, neural nets from scratch, and social-graph NLP.",
-    splat: "violet",
-  },
+const newestFirst = (a: (typeof gameProjects)[number], b: (typeof gameProjects)[number]) => (b.year ?? 0) - (a.year ?? 0);
+const software = gameProjects.filter((p) => p.category === "software").sort(newestFirst);
+const research = gameProjects.filter((p) => p.category === "research").sort(newestFirst);
+const lead = software.find((p) => p.slug === "trader")!;
+
+// DADIU is game work, so it is on the home and games pages instead.
+const jobs = profileContent.experiences.filter((e) => e.company !== "DADIU");
+
+const sections = [
+  { id: "software", label: "Software" },
+  { id: "companies", label: "Companies" },
+  { id: "research", label: "Research" },
 ];
 
-const rank = (p: (typeof gameProjects)[number]) => (p.year ?? 0) * 10 + (p.status === "Live" || p.status === "Released" ? 2 : p.status === "In development" ? 1 : 0);
-const byYear = (a: (typeof gameProjects)[number], b: (typeof gameProjects)[number]) => rank(b) - rank(a);
-
-const WorkPage = () => {
-  const showcase = profileContent.showcaseProjects;
-
+export default function WorkPage() {
   return (
-    <div className="text-chalk">
-      <section className="drips bricks border-b border-line">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-          <SectionHead
-            eyebrow="all work"
-            title={
-              <>
-                Everything I&apos;ve <span className="marble-text">built</span>
-              </>
-            }
-            lede="Grouped by type, newest first. Every card opens a detail page with what I focused on, what got done, the stack, and the source."
-          />
-          <nav className="mt-8 flex flex-wrap gap-2.5" aria-label="Shelves">
-            {shelves.map((s) => (
-              <a key={s.key} href={`#${s.key}`} className="sticker transition hover:border-[rgba(80,227,128,0.45)] hover:text-tag">
-                {s.eyebrow}
-              </a>
+    <div className="shell pb-24 pt-10 sm:pt-14">
+      <h1 className="display text-5xl sm:text-6xl">Work</h1>
+      <p className="mt-5 max-w-[60ch] text-lg leading-8 text-cream-dim">
+        The software I build and run myself, what I&apos;ve done for companies, and my research at DTU.
+      </p>
+      <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-base font-semibold">
+        {sections.map((s) => (
+          <a key={s.id} href={`#${s.id}`} className="link">
+            {s.label}
+          </a>
+        ))}
+      </nav>
+
+      <section id="software" className="scroll-mt-20 pt-16">
+        <h2 className="display text-3xl sm:text-4xl">Software</h2>
+        <article className="mt-8 rounded-2xl bg-tint p-6 sm:p-10">
+          <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-[7fr,5fr]">
+            <figure>
+              <Image
+                src={lead.image!.src}
+                alt={lead.image!.alt}
+                width={1600}
+                height={922}
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                className="h-auto w-full rounded-lg"
+              />
+              <figcaption className="mt-3 text-sm leading-6 text-cream-mute">
+                The crypto side in December 2026, with simulated money. It is ahead and the stock side is behind; the live dashboard shows both.
+              </figcaption>
+            </figure>
+            <div>
+              <h3 className="display text-3xl sm:text-4xl">{lead.title}</h3>
+              <p className="mt-4 text-lg leading-8">
+                A bot that researches and trades on its own, with paper money. It runs day and night on my home server: funds on Alpaca&apos;s paper account,
+                and crypto on a simulator I wrote.
+              </p>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-7 text-cream-dim marker:text-cream-mute">
+                <li>Writes down every order before sending it, so a restart in the middle of a trade can be recovered</li>
+                <li>Stops trading when the account holds something it doesn&apos;t recognise</li>
+                <li>Tests strategies on years of past prices, including what the trades would have cost</li>
+              </ul>
+              <p className="mt-4 text-sm leading-6 text-cream-mute">{lead.tech.join(", ")}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={lead.links![0].href} target="_blank" rel="noopener noreferrer" className="btn">
+                  Open the live dashboard
+                </a>
+                <Link href={`/devlog/${lead.slug}`} className="btn-line">
+                  How it works
+                </Link>
+              </div>
+            </div>
+          </div>
+        </article>
+        <div className="mt-10">
+          {software
+            .filter((p) => p !== lead)
+            .map((project) => (
+              <ProjectRow key={project.slug} project={project} />
             ))}
-            <a href="#client-work" className="sticker transition hover:border-[rgba(80,227,128,0.45)] hover:text-tag">
-              client work
-            </a>
-          </nav>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-24 px-5 pt-24 sm:px-8">
-        {shelves.map((shelf) => {
-          const items = gameProjects.filter((p) => (p.category ?? "games") === shelf.key).sort(byYear);
-          if (!items.length) return null;
-          return (
-            <section key={shelf.key}>
-              <SectionHead id={shelf.key} eyebrow={shelf.eyebrow} title={shelf.title} lede={shelf.lede} splat={shelf.splat} />
-              <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {items.map((project, i) =>
-                  items.length === 1 ? (
-                    <div key={project.slug} className="md:col-span-2 xl:col-span-3">
-                      <PieceCard project={project} index={i} variant="wide" />
-                    </div>
-                  ) : (
-                    <PieceCard key={project.slug} project={project} index={i} variant="tile" showTech={6} />
-                  ),
-                )}
+      <section id="companies" className="scroll-mt-20 pt-16">
+        <h2 className="display text-3xl sm:text-4xl">Companies</h2>
+        <div className="mt-8">
+          {jobs.map((job) => (
+            <article key={job.company} className="grid gap-x-10 gap-y-4 border-t border-line py-8 md:grid-cols-[5fr,7fr]">
+              <div>
+                <h3 className="display text-2xl">{job.company}</h3>
+                <p className="mt-2 text-base">{job.role}</p>
+                <p className="mt-1 text-sm text-cream-mute">{job.period}</p>
               </div>
-            </section>
-          );
-        })}
+              <div>
+                <p className="max-w-[62ch] text-lg leading-8">{job.summary}</p>
+                <ul className="mt-4 max-w-[62ch] list-disc space-y-2 pl-5 text-base leading-7 text-cream-dim marker:text-cream-mute">
+                  {job.contributions.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-cream-mute">{job.tech.join(", ")}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-        {/* client / employer work */}
-        <section>
-          <SectionHead
-            id="client-work"
-            eyebrow="client work"
-            title="Work I've done for companies"
-            lede="Problem, solution and impact for what I built at Second Sun, for Zaki's, and at Joker IT."
-            splat="peach"
-          />
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {showcase.map((project) => (
-              <article key={project.slug} className="piece flex flex-col p-6">
-                <p className="eyebrow">client project</p>
-                <h3 className="font-display mt-2 text-2xl font-semibold leading-snug">{project.title}</h3>
-                <dl className="mt-5 space-y-4 text-sm leading-6 text-chalk-dim">
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-sky">problem</dt>
-                    <dd className="mt-1">{project.problem}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-sky">solution</dt>
-                    <dd className="mt-1">{project.solution}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-tag">impact</dt>
-                    <dd className="mt-1">{project.impact}</dd>
-                  </div>
-                </dl>
-                <div className="mt-auto pt-5">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tech.map((t) => (
-                      <span key={t} className="chip">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="piece piece-static mt-8 p-6 sm:p-8">
-            <p className="eyebrow">work history</p>
-            <div className="mt-2 divide-y divide-[rgba(255,255,255,0.07)]">
-              {profileContent.experiences.map((exp) => (
-                <div key={`${exp.company}-${exp.period}`} className="grid gap-2 py-5 sm:grid-cols-[180px,1fr]">
-                  <p className="font-mono text-xs text-chalk-mute">{exp.period}</p>
-                  <div>
-                    <h3 className="font-display text-xl font-semibold leading-snug">
-                      {exp.role} <span className="text-tag">/ {exp.company}</span>
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-6 text-chalk-dim">{exp.summary}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn-tag px-5 py-2 text-xs">
-                Contact me
-              </Link>
-              <a href={profileContent.socials[0].href} target="_blank" rel="noopener noreferrer" className="btn-ghost px-5 py-2 text-xs">
-                LinkedIn
-              </a>
-            </div>
-          </div>
-        </section>
-      </div>
+      <section id="research" className="scroll-mt-20 pt-16">
+        <h2 className="display text-3xl sm:text-4xl">Research</h2>
+        <div className="mt-8">
+          {research.map((project) => (
+            <ProjectRow key={project.slug} project={project} />
+          ))}
+        </div>
+      </section>
     </div>
   );
-};
-
-export default WorkPage;
+}

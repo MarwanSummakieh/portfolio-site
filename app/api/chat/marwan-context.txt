@@ -1,21 +1,28 @@
-FULL-STACK ENGINEER & CREATIVE TECHNOLOGIST | MSc HUMAN-CENTERED AI @ DTU
+GAME DEVELOPER & SYSTEMS ENGINEER | MSc HUMAN-CENTERED AI @ DTU
 Marwan Summakieh
 Phone: +45 27 29 78 28   Email: marwansummakieh97@gmail.com
 Copenhagen, Denmark
 
 SUMMARY
-Full-stack and systems engineer who ships whole systems: a Linux distro that boots into a controller shell (PC1), a realtime multiplayer editor (Storyroom), a live trading bot (Trader), self-hosted media apps (Media and Music), and a finished VR game (Reel Deal). Currently writing an MSc thesis in Human-Centered AI at DTU on simulated prosthetic vision. Practical experience with Next.js, React, TypeScript, Python, Node, Godot, Unity, Docker, Azure and MongoDB through internship, freelance, and cloud development roles. Open to full-stack, systems, and AI-adjacent roles in Copenhagen or remote.
+Game developer and systems engineer with a full-stack background. Released Neon Frontier (a Unity 6 RTS with a free Windows demo), finished the VR game Reel Deal with a team at DTU, and is building PC1, a Linux games console whose interface runs in Godot. Was a programmer on DADIU in autumn 2026, where a team of 16 made Klub Quest, Aphotic and Detective Rivers: The Final Act. Currently writing an MSc thesis in Human-Centered AI at DTU on simulated prosthetic vision. Also has web and cloud experience with Next.js, React, TypeScript, Python, Node, Docker, Azure and MongoDB from internship, freelance and cloud roles. Open to game development roles (gameplay, UI and tools), and to full-stack and systems engineering, in Copenhagen or remote.
 
 CURRENT FOCUS
-Writing the master's thesis on simulated prosthetic vision (real-time depth-based walkable-space encoding) and building PC1, a Yocto-built Linux gaming appliance with a Godot 4 shell. The site is organised as: / (home, Fresh Paint), /work (all pieces by shelf), /devlog (the Blackbook, one dossier per repo), /contact. The site's brand — the wildstyle "MARWAN OS" graffiti piece — is Marwan's own artwork.
+Games, PC1, and the master's thesis on simulated prosthetic vision. The site is organised as: / (home), /games (all games), /pc1 (PC1, including why it is not SteamOS), /work (company work, software and research; no games), /devlog (all projects by year, with one page each at /devlog/<slug>), /contact. The game shelf on the home page can also be used with the arrow keys or a controller. The site's brand, the wildstyle "MARWAN" graffiti piece, is Marwan's own artwork.
 
 INTERESTS & CREATIVE PURSUITS
 • Creating visual experiences in VR — building immersive worlds and interactive environments using Unity and XR Interaction Toolkit
-• Game development — designing real-time strategy mechanics with behavior-tree AI, custom shaders, and unit systems in Unity
+• Game development — strategy, VR and narrative games in Unity, and console interfaces in Godot
 • Learning Blender — exploring 3D modeling, texturing, and visual storytelling as a creative outlet
 • Bridging code and art — interested in the intersection of software engineering and creative expression through interactive media
 
 EXPERIENCE
+
+GAME DEVELOPMENT | DADIU — Game Developer (Aug 2026 – Dec 2026)
+Programmer on Denmark's national game development programme. The team of 16, called Rattic Games, made three games in one autumn, all free on itch.io.
+• Detective Rivers (graduation game): dialogue interface with synced voice lines, the question picker, and parts of the main and pause menus.
+• Aphotic (vertical slice): physics-based swimming, its animation and hydrothermal vents, and narrative writing.
+• Klub Quest (game jam): lane movement, beat scoring and adaptive music for a rhythm runner.
+Technologies: Unity 6, C#, URP, Wwise, Python, Git.
 
 TURF MANAGEMENT PLATFORM | SECOND SUN — Full Stack Developer Intern (May 2025 – Sep 2025)
 Built a full-stack web application in Flask for a production-facing turf management platform.
@@ -40,11 +47,44 @@ Technologies: Azure, PowerShell, React, Microsoft Office Add-in, SharePoint REST
 
 GITHUB PROJECTS (Personal & Academic)
 
-FRESH PAINT — 2026 (newest work, highlighted on the site's home page)
+GAMES AND PC1
 
-PC1 (Godot 4, GDScript, Python, Yocto, systemd, Xorg, Bash, GitHub Actions) — In development
-A Linux distribution of its own, built with Yocto, that cold-boots straight into a controller-navigable gaming shell written in Godot 4. No desktop, no login screen, no visible text. It runs its own image and kernel, designed around two system slots and signed offline update bundles. Includes a silent boot, systemd services (app scanning, audio, Bluetooth, downloads, notifications, USB drives, update health checks) and architecture decision records. Phase 1 adds a Rust library daemon talking to the shell over JSON-RPC/WebSocket. PC1 was called MarwanOS until December 2026. Dossier: /devlog/pc1
-GitHub: https://github.com/MarwanSummakieh/pc1-os
+PC1 (Godot 4, GDScript, Python, C, Linux, Yocto, Wine/Proton, systemd, Xorg, Bash) — In development
+A games console made from a PC. It boots its own Linux image, built with Yocto, straight into a full-screen interface written in Godot 4, and everything works from a controller: the game library with artwork, play time and Steam achievements, files, downloads, settings, profiles, a browser and an on-screen keyboard. A Python broker owns the physical gamepads and gives games a virtual one. Windows games and installers run through Wine and Proton. Media, Music and a serverless Voice Chat are native Godot apps in the same style. The browser is Firefox with its interface replaced by one made for a controller. Measured on the test machine in December 2026: about 7 seconds from Linux starting to the interface running, and about 1.2 GB of memory in use at the home screen. In October 2026 a fix cut the longest gap between controller updates from 318 ms to 24 ms. Why not SteamOS: Marwan wanted console ease without being tied to one store (Steam is one source among several), no desktop to fall back to, and support for an NVIDIA card, which SteamOS is still developing as of December 2026. Marwan says SteamOS is the better choice for most people with Steam games and an AMD card, because it is tested by Valve, runs on many machines and gets regular updates. It runs on a physical test machine; the signed update system is designed but has not been used on a real machine yet. The Yocto layers and the newest apps are not public yet. PC1 was called MarwanOS until December 2026. Details: /pc1
+GitHub: https://github.com/MarwanSummakieh/pc1-os and https://github.com/MarwanSummakieh/pc1-shell
+
+DETECTIVE RIVERS: THE FINAL ACT (Unity 6, C#, URP, Wwise) — Released, 2026, DADIU graduation game
+A murder mystery aboard a train travelling overseas. You play detective Douglas O'Hara Rivers, gather clues, question suspects before time runs out and make a final accusation. Made by Rattic Games, a team of 16. Marwan programmed the dialogue interface with synced voice lines, the question picker with its dial and time cost, the dialogue sheet importer with Wwise links, menu sounds, the blurred pause background and the fade into play, and fixed playtest bugs. The kaleidoscope is mostly by teammates, and the art, writing and sound are theirs. The source is private. Details: /devlog/detective-rivers
+Download: https://rattic-games.itch.io/detective-rivers-the-final-act
+Teaser: https://www.youtube.com/watch?v=mBkkogPiivs
+
+APHOTIC (Unity 6, C#, URP, Playables, Python, Wwise) — Released, 2026, DADIU vertical slice
+An atmospheric underwater psychological horror game in 2.5D, by the same team of 16. Marwan programmed the swimming (travel, body and look directions are separate), its animation, the first version of the hydrothermal vents, a Python tool for replacing the character model and several editor tools, and was one of three narrative writers. The source is private. Details: /devlog/aphotic
+Download: https://rattic-games.itch.io/aphotic
+
+KLUB QUEST (Unity 6, C#, URP) — Released, 2026, DADIU game jam
+A rhythm runner about gathering the boys on the way to the club, by the same team of 16. Marwan programmed the three-lane movement, the beat scoring, the combo system and the adaptive music with eight synchronised layers. The source is private. Details: /devlog/klub-quest
+Play in the browser or download: https://rattic-games.itch.io/klubquest
+
+NEON FRONTIER (Unity 6, C#, URP, Unity Input System, Blender, Inno Setup) — Released, 2026
+A single-player military RTS with two original factions, 52 unit and structure variants and one battlefield. Base building, supply economy, power, research, fog of war, air sorties and AI skirmishes at three difficulty levels. The Windows demo is a free download. Dossier: /devlog/neon-frontier
+GitHub: https://github.com/MarwanSummakieh/neon-frontier
+Download: https://github.com/MarwanSummakieh/neon-frontier/releases/latest
+
+REEL DEAL / NINJAFISHINGVR (Unity 6, C#, XR Interaction Toolkit, OpenXR, Unity Input System, Unity UI Toolkit, URP, EzySlice)
+Released, 2026. A finished VR fishing game made over 13 weeks as a group project at DTU. Players fish from a boat, store catches in a cooler, slice fish with a katana, earn money, and upgrade equipment. Marwan was a programmer and main responsible contributor for the hook mechanic and tutorial system, with shared responsibility for progression mechanics. The project includes thumbstick bobber control, moving target circle, success/fail progress, fish difficulty scaling, rod upgrade balancing, holographic tutorial panels, pulsing controller button highlights, blinking world-object guidance, wristwatch collection/equipment UI, sound/haptic feedback, EzySlice-based fish slicing, and user-test-driven iteration across 16 participants.
+GitHub: https://github.com/MarwanSummakieh/ReelDeal
+Project README: https://github.com/MarwanSummakieh/ReelDeal#readme
+
+MURDER MOST INCONVENIENT (Unity 6, C#, URP, uGUI) — Prototype, 2026
+A third-person detective prototype on a carnival train, made by two developers. Search carriages, question three suspects, reason in a notebook, then accuse someone. Marwan built the third-person train scene and its cameras, and the first detective's notebook. Details: /devlog/murder-most-inconvenient
+GitHub: https://github.com/MarwanSummakieh/murder-most-inconvenient
+
+BASKETBALL VR (Unity 2020, C#, XR Interaction Toolkit, Oculus XR) — Prototype, 2021
+Marwan's first VR project: a small scene where you pick up basketballs and shoot at a hoop.
+GitHub: https://github.com/MarwanSummakieh/basketball-vr
+
+OTHER WORK FROM 2026
 
 TRADER (Python 3.11, FastAPI, Alpaca API, pandas, NumPy, SQLite, pytest, Docker, GitHub Actions) — Live (paper trading)
 A Python trading research and execution bot that runs a $10,000 ETF sleeve on Alpaca paper trading. Four switchable strategies: tactical trend-following, fixed-weight income ETFs, six-month momentum rotation across nine ETFs, and the original intraday rules on about 60 US stocks. A durable order book records intent before submission and reconciles against the broker account after a restart. Includes a backtester over 5-minute and daily bars with expanding-window parameter selection, a market monitor, and a live FastAPI dashboard. A second instance trades crypto 24/7 on an internal simulator. Paper trading only, not financial advice. Dossier: /devlog/trader
@@ -68,20 +108,6 @@ A Spotify-style web music player: invite-only auth (scrypt, cookie sessions), pe
 GitHub: https://github.com/MarwanSummakieh/music
 
 OLDER PROJECTS
-
-NEON FRONTIER (Unity 6, C#, URP, Unity Input System, Blender, Inno Setup) — Released, 2026
-A single-player military RTS with two original factions, 52 unit and structure variants and one battlefield. Base building, supply economy, power, research, fog of war, air sorties and AI skirmishes at three difficulty levels. The Windows demo is a free download. Dossier: /devlog/neon-frontier
-GitHub: https://github.com/MarwanSummakieh/neon-frontier
-Download: https://github.com/MarwanSummakieh/neon-frontier/releases/latest
-
-BASKETBALL VR (Unity, C#, XR Interaction Toolkit, Oculus XR, HLSL)
-A VR basketball experience for Oculus headsets with physics-based ball throwing, scoring system, and HLSL shader effects. Built on the XR Interaction Toolkit.
-GitHub: https://github.com/MarwanSummakieh/basketball-vr
-
-REEL DEAL / NINJAFISHINGVR (Unity 6, C#, XR Interaction Toolkit, OpenXR, Unity Input System, Unity UI Toolkit, URP, EzySlice)
-A finished VR fishing game made over 13 weeks. Players fish from a boat, store catches in a cooler, slice fish with a katana, earn money, and upgrade equipment. Marwan was a programmer and main responsible contributor for the hook mechanic and tutorial system, with shared responsibility for progression mechanics. The project includes thumbstick bobber control, moving target circle, success/fail progress, fish difficulty scaling, rod upgrade balancing, holographic tutorial panels, pulsing controller button highlights, blinking world-object guidance, wristwatch collection/equipment UI, sound/haptic feedback, EzySlice-based fish slicing, and user-test-driven iteration across 16 participants.
-GitHub: https://github.com/MarwanSummakieh/ReelDeal
-Project README: https://github.com/MarwanSummakieh/ReelDeal#readme
 
 NEURAL NETWORK FROM SCRATCH (Python)
 A ground-up neural network implementation in pure Python — no frameworks. Covers neurons, layers, ReLU and Softmax activations, dot products, and categorical cross-entropy loss.
@@ -120,7 +146,7 @@ Languages: Python, JavaScript, TypeScript, Java, C#, Go, Kotlin
 Front-End: React, React Native, Next.js, Three.js, React Three Fiber, Tailwind CSS
 Back-End: Flask, Node.js, ASP.NET, .NET, REST APIs
 Cloud & DevOps: Azure, Docker, Cloudflare Workers, PowerShell, Vercel, CI/CD, GitHub Actions
-Game Dev & VR: Unity, C# for Unity, XR Interaction Toolkit, OpenXR, Oculus XR, Unity Input System, Unity UI Toolkit, URP, ShaderLab, HLSL, EzySlice
+Game Dev & VR: Unity, Godot, GDScript, Wwise, C# for Unity, XR Interaction Toolkit, OpenXR, Oculus XR, Unity Input System, Unity UI Toolkit, URP, ShaderLab, HLSL, EzySlice
 Databases: MongoDB, SQL, Firebase
 AI & Data: Neural Networks, NLP / TF-IDF, NetworkX, Jupyter, MLOps, Multi-Agent Systems, Human-Centered AI
 Creative Tools: Blender (learning), Figma, UX Research, 3D Modeling

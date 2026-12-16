@@ -3,340 +3,156 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────
-   MARWAN — design system
-   Midnight studio look: near-black wall, hairline surfaces, neon-green
-   signal accent, mono annotations. The wildstyle MARWAN piece stays as
-   the brand artwork; the chrome around it stays quiet.
+   Dark plum page, one classic typeface for headings, and pastels that mean
+   something: every game has its own (lib/gameTheme.ts), PC1 is periwinkle,
+   and butter marks what you can press.
    ───────────────────────────────────────────────────────────────────────── */
 @layer base {
   :root {
-    /* wall + surfaces */
-    --wall: #0a0a0c;
-    --wall-2: #0d0d10;
-    --concrete: #121216;
-    --concrete-2: #1a1a20;
-    --line: rgba(255, 255, 255, 0.08);
-    --line-strong: rgba(255, 255, 255, 0.16);
+    --page: #17132d;
+    --tint: #231d42;
+    --cream: #f7f2ff;
+    --cream-dim: #cfc8e6;
+    --cream-mute: #aaa2c8;
+    --line: rgba(247, 242, 255, 0.17);
 
-    /* type */
-    --chalk: #eceee8;
-    --chalk-dim: rgba(236, 238, 232, 0.64);
-    --chalk-mute: rgba(236, 238, 232, 0.4);
-
-    /* paint — kept from the piece */
-    --tag: #50e380;
-    --tag-deep: #1fb85a;
-    --violet: #6d5cff;
-    --indigo: #242c64;
-    --teal: #4ca28c;
-    --sky: #58c8ff;
-    --pink: #ff4d8d;
-    --peach: #ffb27a;
-    --cream: #c9e5bb;
-    --ink: #050505;
-    --halo: #ffffff;
-
-    /* legacy shadcn tokens kept for the chat components */
-    --background: 0 0% 3%;
-    --foreground: 120 10% 92%;
-    --border: 0 0% 14%;
-    --muted-foreground: 120 5% 60%;
-    --primary: 141 72% 60%;
-    --ring: 141 72% 60%;
-    --radius: 0.75rem;
+    --butter: #fbe3a1;
+    --periwinkle: #c3cbff;
+    --periwinkle-deep: #20245c;
   }
 
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
+    background: var(--page);
   }
 
   body {
-    background: var(--wall);
-    color: var(--chalk);
-    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    background: var(--page);
+    color: var(--cream);
+    font-family: var(--font-figtree), system-ui, sans-serif;
   }
 
   ::selection {
-    background: var(--tag);
-    color: var(--ink);
+    background: var(--butter);
+    color: var(--page);
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
-}
 
-@layer base {
-  * {
-    @apply border-border;
+  :focus-visible {
+    outline: 3px solid var(--periwinkle);
+    outline-offset: 3px;
   }
 }
 
-/* ─── Textures ─────────────────────────────────────────────────────────── */
 @layer components {
-  /* midnight wall: faint blueprint grid + two soft paint glows */
-  .wall {
-    background-color: var(--wall);
-    background-image:
-      radial-gradient(1100px 520px at 12% -8%, rgba(109, 92, 255, 0.09), transparent 62%),
-      radial-gradient(900px 480px at 98% 12%, rgba(80, 227, 128, 0.06), transparent 60%),
-      radial-gradient(760px 520px at 55% 115%, rgba(255, 77, 141, 0.05), transparent 60%),
-      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-    background-size: auto, auto, auto, 56px 56px, 56px 56px;
-    background-attachment: fixed;
+  .shell {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8;
   }
 
-  /* section band texture: barely-there horizontal rules */
-  .bricks {
-    background-color: var(--wall-2);
-    background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 100% 32px;
-  }
-
-  /* gradient accent text — the marbled fill, rewritten as a clean sheen */
-  .marble {
-    background-image: linear-gradient(100deg, var(--tag) 0%, var(--sky) 38%, var(--violet) 72%, var(--pink) 100%);
-  }
-  .marble-text {
-    @apply marble;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* plain display text (kept as a hook so old classes render cleanly) */
-  .outline-text {
-    color: var(--chalk);
-    text-shadow: none;
-  }
-  .outline-text-tag {
-    color: var(--tag);
-    text-shadow: none;
-  }
-
-  /* card: hairline surface with a soft lift */
-  .piece {
-    position: relative;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0) 42%), var(--concrete);
-    border: 1px solid var(--line);
-    border-radius: 1rem;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.9);
-    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
-  }
-  .piece:hover,
-  .piece:focus-within {
-    transform: translateY(-3px);
-    border-color: rgba(80, 227, 128, 0.38);
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.05) inset,
-      0 24px 48px -24px rgba(0, 0, 0, 0.95),
-      0 0 0 1px rgba(80, 227, 128, 0.12),
-      0 0 44px -18px rgba(80, 227, 128, 0.35);
-  }
-  .piece-static:hover,
-  .piece-static:focus-within {
-    transform: none;
-    border-color: var(--line);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.9);
-  }
-
-  /* annotation badge (was a slap-tag sticker) */
-  .sticker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.28rem 0.7rem;
-    border-radius: 9999px;
-    border: 1px solid var(--line-strong);
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--chalk-dim);
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  .display {
+    font-family: var(--font-besley), Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     line-height: 1.1;
-    white-space: nowrap;
-  }
-  .sticker-tag {
-    border-color: rgba(80, 227, 128, 0.45);
-    background: rgba(80, 227, 128, 0.1);
-    color: var(--tag);
-  }
-  .sticker-pink {
-    border-color: rgba(255, 77, 141, 0.45);
-    background: rgba(255, 77, 141, 0.1);
-    color: var(--pink);
-  }
-  .sticker-peach {
-    border-color: rgba(255, 178, 122, 0.45);
-    background: rgba(255, 178, 122, 0.1);
-    color: var(--peach);
-  }
-  .sticker-sky {
-    border-color: rgba(88, 200, 255, 0.45);
-    background: rgba(88, 200, 255, 0.1);
-    color: var(--sky);
-  }
-  .sticker-violet {
-    border-color: rgba(109, 92, 255, 0.5);
-    background: rgba(109, 92, 255, 0.12);
-    color: #a99dff;
   }
 
-  /* ambient light blob behind a heading */
-  .splat {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(64px);
-    opacity: 0.35;
-    pointer-events: none;
-    mix-blend-mode: screen;
+  .link {
+    @apply underline decoration-2 underline-offset-4;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color 140ms ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
   }
 
-  /* band bottom edge: a soft fade instead of paint drips */
-  .drips {
-    position: relative;
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-[0.95rem] font-semibold;
+    border-radius: 8px;
+    background: var(--butter);
+    color: var(--page);
+    transition: transform 120ms ease, background-color 140ms ease;
   }
-  .drips::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(80, 227, 128, 0.55) 22%, rgba(109, 92, 255, 0.55) 55%, transparent 100%);
-    pointer-events: none;
+  .btn:hover {
+    background: #fff0c4;
   }
-  .drips-pink::after {
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 77, 141, 0.55) 30%, transparent 100%);
+  .btn:active {
+    transform: translateY(2px);
   }
-  .drips-violet::after {
-    background: linear-gradient(90deg, transparent 0%, rgba(109, 92, 255, 0.55) 30%, transparent 100%);
+  .btn-line {
+    @apply btn;
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 2px currentColor;
   }
-
-  /* neon underline accent */
-  .marker-underline {
-    background-image: linear-gradient(transparent 68%, rgba(80, 227, 128, 0.55) 68%, rgba(80, 227, 128, 0.55) 94%, transparent 94%);
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
+  .btn-line:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
   }
 
-  /* buttons */
-  .btn-tag {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold tracking-wide;
-    border-radius: 9999px;
-    background: var(--tag);
-    color: var(--ink);
-    box-shadow: 0 10px 30px -12px rgba(80, 227, 128, 0.55);
-    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  /* A coloured surface. For a game, set the variables with themeVars(). */
+  .themed {
+    background: var(--bg);
   }
-  .btn-tag:hover {
-    transform: translateY(-1px);
-    background: #6cf094;
-    box-shadow: 0 14px 34px -12px rgba(80, 227, 128, 0.7);
+  .themed .display {
+    color: var(--accent);
   }
-  .btn-tag:active {
-    transform: translateY(0);
+  .themed .btn {
+    background: var(--accent);
   }
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold tracking-wide;
-    border-radius: 9999px;
-    color: var(--chalk);
-    border: 1px solid var(--line-strong);
-    background: rgba(255, 255, 255, 0.02);
-    transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, color 160ms ease;
+  .themed .btn:hover {
+    background: color-mix(in srgb, var(--accent) 75%, #fff);
   }
-  .btn-ghost:hover {
-    transform: translateY(-1px);
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255, 255, 255, 0.28);
+  .themed .btn-line {
+    background: transparent;
+    color: var(--cream);
+  }
+  .themed .btn-line:hover {
+    background: color-mix(in srgb, var(--cream) 13%, transparent);
+  }
+  .periwinkle {
+    --bg: var(--periwinkle-deep);
+    --accent: var(--periwinkle);
   }
 
-  .chip {
-    @apply inline-block px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em];
-    border-radius: 9999px;
-    color: var(--chalk-dim);
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.035);
+  /* Shelf tiles: the one in focus lifts and gets a ring, as on PC1. */
+  .tile {
+    @apply relative block shrink-0 overflow-hidden;
+    border-radius: 12px;
+    transition: transform 200ms cubic-bezier(0.2, 0.9, 0.3, 1.25), box-shadow 200ms ease;
   }
-
-  .font-display {
-    font-family: var(--font-display), var(--font-geist-sans), system-ui, sans-serif;
-    letter-spacing: -0.02em;
+  .tile:hover {
+    transform: translateY(-3px);
   }
-  .font-marker {
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
-  }
-
-  .eyebrow {
-    @apply font-mono text-xs font-medium uppercase;
-    letter-spacing: 0.22em;
-    color: var(--tag);
-  }
-  .eyebrow::before {
-    content: "//";
-    margin-right: 0.5em;
-    color: var(--chalk-mute);
+  .tile[aria-selected="true"] {
+    transform: translateY(-6px);
+    box-shadow: 0 0 0 4px var(--page), 0 0 0 8px var(--butter);
   }
 }
 
-/* ─── Marquee ──────────────────────────────────────────────────────────── */
-@keyframes marquee {
+@keyframes stage-in {
   from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
+    opacity: 0.35;
+    transform: translateX(14px);
   }
 }
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 36s linear infinite;
-}
-.marquee-mask {
-  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-}
-
-@keyframes marble-drift {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 100% 50%;
-  }
+.stage-in {
+  animation: stage-in 260ms cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
   html {
     scroll-behavior: auto;
   }
-}
-
-/* scrollbars */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--wall);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--concrete-2);
-  border: 2px solid var(--wall);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--tag-deep);
-}
-.scrollbar-thin {
-  scrollbar-width: thin;
-  scrollbar-color: var(--concrete-2) var(--wall);
+  .stage-in {
+    animation: none;
+  }
+  .tile,
+  .btn {
+    transition: none;
+  }
 }

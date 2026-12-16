@@ -7,7 +7,6 @@ import { EnvelopeIcon, PhoneIcon } from "@heroicons/react/24/solid";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 import ReactMarkdown from "react-markdown";
 import { cn } from "@/lib/utils";
-import { XMarkIcon } from "@heroicons/react/24/outline";
 
 interface Message {
   id: number;
@@ -22,7 +21,7 @@ interface HistoryEntry {
 
 const LoadingIndicator: React.FC = () => (
   <motion.div
-    className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2"
+    className="inline-flex items-center gap-2 py-1"
     initial={{ opacity: 0, y: 6 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.25, ease: "easeOut" }}
@@ -30,7 +29,7 @@ const LoadingIndicator: React.FC = () => (
     {Array.from({ length: 3 }).map((_, index) => (
       <motion.span
         key={index}
-        className="h-1.5 w-1.5 rounded-full bg-tag"
+        className="h-1.5 w-1.5 rounded-full bg-cream"
         animate={{ opacity: [0.4, 1, 0.4], scale: [0.85, 1.05, 0.85] }}
         transition={{
           repeat: Infinity,
@@ -78,16 +77,12 @@ const parseContactInfo = (text: string) => {
   return null;
 };
 
-interface ChatbotProps {
-  onClose?: () => void;
-}
-
-const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
+const Chatbot: React.FC = () => {
   const initialMessages: Message[] = [
     {
       id: Date.now(),
       role: "model",
-      text: "NETRUNNER LINK ACTIVE. Ask about Marwan's software sector, game dev sector, repo contracts, or contact signal."
+      text: "Hi! I'm an AI assistant. Ask me about Marwan's games, PC1, his other work, or how to get in touch."
     }
   ];
   const STORAGE_KEY = "marwan-chat-session";
@@ -162,7 +157,6 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
     setInput("");
 
     try {
-      console.log("Sending History:", JSON.stringify(history, null, 2));
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
@@ -178,8 +172,6 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
 
       const data = await response.json();
       const botReply = data.reply || "Sorry, I couldn't get a response.";
-
-      console.log("Raw bot reply:", botReply);
 
       const newBotMessage: Message = {
         id: Date.now() + 3,
@@ -214,23 +206,10 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
   }, [submit]);
 
   return (
-  <div className="relative flex h-full flex-col overflow-hidden bg-wall-2 text-chalk">
-      {onClose && (
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute right-3 top-3 z-10 rounded-lg border border-line bg-white/[0.03] p-2 text-chalk-dim transition hover:border-line-strong hover:bg-white/[0.07] hover:text-chalk"
-          aria-label="Close chat"
-        >
-          <XMarkIcon className="h-5 w-5" aria-hidden />
-        </button>
-      )}
+  <div className="relative flex h-full flex-col overflow-hidden bg-page">
       <div
         key="messages"
-        className={cn(
-          "flex-1 space-y-4 overflow-y-auto px-4 md:space-y-5 md:px-6",
-          onClose ? "pt-12" : "pt-4"
-        )}
+        className="flex-1 space-y-5 overflow-y-auto px-4 py-5 md:px-6"
       >
         {messages.map((message) => {
           // --- Check if it's a contact info message ---
@@ -256,34 +235,33 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
                 <div className={cn("max-w-full space-y-1.5 text-left", message.role === "user" && "max-w-[85%]")}>
                   <p
                     className={cn(
-                      "font-mono text-[10px] font-medium uppercase tracking-[0.22em]",
-                      message.role === "model" ? "text-tag" : "text-sky"
+                      "text-sm font-semibold text-cream-mute"
                     )}
                   >
-                    {message.role === "model" ? "NetRunner" : "You"}
+                    {message.role === "model" ? "Assistant" : "You"}
                   </p>
                   <div
                     className={cn(
-                      "overflow-hidden rounded-2xl border px-4 py-3 text-sm leading-relaxed",
+                      "overflow-hidden rounded-xl px-4 py-3 text-sm leading-relaxed",
                       message.role === "model"
-                        ? "border-line bg-concrete text-chalk"
-                        : "border-[rgba(80,227,128,0.35)] bg-[rgba(80,227,128,0.08)] text-chalk"
+                        ? "bg-tint"
+                        : "bg-butter text-page"
                     )}
                   >
                     {/* --- Render contact card or normal message --- */}
                     {message.role === "model" && contactInfo ? (
                       <div className="space-y-3">
-                        <p className="font-display text-lg font-semibold text-tag">
+                        <p className="text-lg font-bold">
                           Contact information
                         </p>
                         {contactInfo.linkedIn && (
                           <div className="flex items-center gap-3">
-                            <FaLinkedin className="h-5 w-5 text-sky" />
+                            <FaLinkedin className="h-5 w-5" />
                             <a
                               href={contactInfo.linkedIn}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-sm text-sky underline-offset-4 transition hover:text-tag hover:underline"
+                              className="link text-sm"
                             >
                               LinkedIn profile
                             </a>
@@ -291,10 +269,10 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
                         )}
                         {contactInfo.email && (
                           <div className="flex items-center gap-3">
-                            <EnvelopeIcon className="h-5 w-5 text-sky" />
+                            <EnvelopeIcon className="h-5 w-5" />
                             <a
                               href={`mailto:${contactInfo.email}`}
-                              className="text-sm text-sky underline-offset-4 transition hover:text-tag hover:underline"
+                              className="link text-sm"
                             >
                               {contactInfo.email}
                             </a>
@@ -302,12 +280,12 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
                         )}
                         {contactInfo.gitHub && (
                           <div className="flex items-center gap-3">
-                            <FaGithub className="h-5 w-5 text-sky" />
+                            <FaGithub className="h-5 w-5" />
                             <a
                               href={contactInfo.gitHub}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-sm text-sky underline-offset-4 transition hover:text-tag hover:underline"
+                              className="link text-sm"
                             >
                               GitHub profile
                             </a>
@@ -315,10 +293,10 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
                         )}
                         {contactInfo.phone && (
                           <div className="flex items-center gap-3">
-                            <PhoneIcon className="h-5 w-5 text-sky" />
+                            <PhoneIcon className="h-5 w-5" />
                             <a
                               href={`tel:${contactInfo.phone.replace(/\s+/g, "")}`}
-                              className="text-sm text-sky underline-offset-4 transition hover:text-tag hover:underline"
+                              className="link text-sm"
                             >
                               {contactInfo.phone}
                             </a>
@@ -326,7 +304,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
                         )}
                       </div>
                     ) : (
-                      <div className="text-left text-sm text-chalk md:text-base">
+                      <div className="space-y-3 text-left text-sm md:text-base">
                         <ReactMarkdown
                           components={{
                             a: ({ ...props }) => (
@@ -334,7 +312,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
                                 {...props}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-sky underline underline-offset-4 transition hover:text-tag"
+                                className="link"
                               />
                             ),
                           }}
@@ -359,10 +337,10 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
           >
             <div className="flex w-full justify-start">
               <div className="space-y-1.5">
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-tag">
-                  NetRunner
+                <p className="text-sm font-semibold text-cream-mute">
+                  Assistant
                 </p>
-                <div className="rounded-2xl border border-line bg-concrete px-4 py-3">
+                <div className="rounded-xl bg-tint px-4 py-3">
                   <LoadingIndicator />
                 </div>
               </div>
@@ -372,8 +350,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ onClose }) => {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="relative border-t border-line bg-concrete/60 px-4 py-3 md:px-6">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-t from-wall-2 to-transparent" />
+      <div className="relative border-t border-line px-4 py-3 md:px-6">
         <div className="relative z-10 w-full">
           <CopilotInput
             value={input}

@@ -1,87 +1,55 @@
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { EnvelopeIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/outline";
+import Image from "next/image";
 import { profileContent } from "@/lib/profile";
-import SectionHead from "@/components/brand/SectionHead";
 
 export const metadata = {
   title: "Contact | Marwan Summakieh",
-  description: "Get in touch with Marwan Summakieh — full-stack & systems engineer in Copenhagen.",
+  description: "Get in touch with Marwan Summakieh, a game developer in Copenhagen.",
 };
 
-const icons: Record<string, React.ReactNode> = {
-  Email: <EnvelopeIcon className="h-5 w-5" />,
-  Phone: <PhoneIcon className="h-5 w-5" />,
-  Location: <MapPinIcon className="h-5 w-5" />,
-};
-
-const accents: Record<string, string> = {
-  Email: "bg-[rgba(80,227,128,0.1)] text-tag border-[rgba(80,227,128,0.35)]",
-  Phone: "bg-[rgba(88,200,255,0.1)] text-sky border-[rgba(88,200,255,0.35)]",
-  Location: "bg-[rgba(109,92,255,0.12)] text-[#a99dff] border-[rgba(109,92,255,0.4)]",
-};
-
-const ContactPage = () => {
-  const { contact, socials } = profileContent;
+export default function ContactPage() {
+  const { contact, socials, availability, languages } = profileContent;
+  const email = contact.find((c) => c.label === "Email")!;
+  const rest = [...contact.filter((c) => c !== email), ...socials];
 
   return (
-    <div className="text-chalk">
-      <section className="drips bricks border-b border-line">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-          <SectionHead
-            eyebrow="contact"
-            title={
-              <>
-                Let&apos;s <span className="marble-text">talk</span>
-              </>
-            }
-            lede={profileContent.availability}
-          />
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
-        <div className="grid gap-6 lg:grid-cols-3">
-          {contact.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              target={item.label === "Location" ? "_blank" : undefined}
-              rel={item.label === "Location" ? "noopener noreferrer" : undefined}
-              className="piece group flex flex-col p-6"
-            >
-              <span
-                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border transition ${accents[item.label] ?? "bg-white/5 text-chalk border-line-strong"}`}
-              >
-                {icons[item.label]}
-              </span>
-              <p className="eyebrow mt-5">{item.label}</p>
-              <p className="font-display mt-1.5 break-words text-xl font-semibold leading-snug transition group-hover:text-tag sm:text-2xl">
-                {item.value}
-              </p>
-            </a>
+    <div className="shell grid gap-x-14 gap-y-12 pb-24 pt-10 sm:pt-14 lg:grid-cols-[8fr,4fr]">
+      <div className="min-w-0">
+        <h1 className="display text-5xl sm:text-6xl">Contact</h1>
+        <p className="mt-5 max-w-[56ch] text-lg leading-8 text-cream-dim">{availability} Email is the fastest way to reach me.</p>
+        <p className="display mt-10 text-[min(1.1rem,calc((100vw-2.5rem)/21.5))] sm:text-3xl xl:text-4xl">
+          <a href={email.href} className="link">
+            {email.value}
+          </a>
+        </p>
+        <dl className="mt-12">
+          {rest.map((item) => (
+            <div key={item.label} className="grid gap-x-8 gap-y-1 border-t border-line py-4 sm:grid-cols-[10rem,1fr]">
+              <dt className="text-base text-cream-mute">{item.label}</dt>
+              <dd className="text-lg font-semibold">
+                <a
+                  href={item.href}
+                  className="link break-words"
+                  {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {item.value}
+                </a>
+              </dd>
+            </div>
           ))}
-        </div>
-
-        <div className="piece piece-static mt-8 grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr,auto] md:items-center">
-          <div>
-            <p className="sticker sticker-violet">links</p>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-chalk-dim">
-              All source lives on GitHub. Career history and recommendations are on LinkedIn. If you&apos;re hiring in
-              Copenhagen or remote, email is fastest.
-            </p>
+          <div className="grid gap-x-8 gap-y-1 border-t border-line py-4 sm:grid-cols-[10rem,1fr]">
+            <dt className="text-base text-cream-mute">Languages</dt>
+            <dd className="text-lg font-semibold">{languages.join(", ")}</dd>
           </div>
-          <div className="flex flex-wrap gap-3">
-            {socials.map((link) => (
-              <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                {link.label === "LinkedIn" ? <FaLinkedin className="h-4 w-4" /> : <FaGithub className="h-4 w-4" />}
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+        </dl>
+      </div>
+      <Image
+        src="/brand/marwan-mark.webp"
+        alt="MARWAN, a wildstyle graffiti piece"
+        width={1214}
+        height={402}
+        sizes="(min-width: 1024px) 33vw, 80vw"
+        className="order-first w-full max-w-[16rem] lg:order-none lg:mt-4 lg:max-w-none"
+      />
     </div>
   );
-};
-
-export default ContactPage;
+}

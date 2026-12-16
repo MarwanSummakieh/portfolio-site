@@ -206,12 +206,16 @@ Phone: +45 27 29 78 28
 CONTACT_INFO_END`;
   }
 
+  if (normalized.includes("steamos") || normalized.includes("steam os")) {
+    return "Marwan built PC1 to get the ease of a console without being tied to one store. On PC1, Steam is one source of games among several, there is no desktop to fall back to, and it is built around an NVIDIA card, which SteamOS is still adding support for. If your games are on Steam and you have an AMD card, SteamOS is the safer choice. More: `/pc1#why-not-steamos`.";
+  }
+
   if (normalized.includes("pc1") || normalized.includes("marwanos") || normalized.includes("linux") || normalized.includes("godot") || normalized.includes("yocto") || normalized.includes("os ")) {
-    return "PC1 is Marwan's own Linux distro, built with Yocto, that boots straight into a controller-driven Godot 4 shell — no desktop, no login, no visible text. Dossier: `/devlog/pc1`. Source: https://github.com/MarwanSummakieh/pc1-os";
+    return "PC1 is a games console Marwan is building from a PC. It boots its own Linux image, built with Yocto, straight into an interface written in Godot 4, and everything works from a controller. Details: `/pc1`. Source: https://github.com/MarwanSummakieh/pc1-os";
   }
 
   if (normalized.includes("new") || normalized.includes("recent") || normalized.includes("latest") || normalized.includes("2026") || normalized.includes("fresh")) {
-    return "New in 2026: PC1 (a Yocto-built Linux + Godot shell), Trader (live Alpaca paper-trading bot, https://trader.marwansummakieh.me), Storyroom (realtime Yjs/TipTap novel-writing workspace), Neon Frontier (a single-player RTS in Unity 6 with a downloadable Windows demo), an MSc thesis on simulated prosthetic vision, Media (a self-hosted media server) and Music (a web music player with jam sessions). See the home page and `/work`.";
+    return "New in 2026: PC1 (a Linux games console with a Godot interface), three DADIU games (Detective Rivers: The Final Act, Aphotic and Klub Quest, free on itch.io), Murder Most Inconvenient (a Unity detective prototype), Reel Deal (a finished VR fishing game), Trader (live Alpaca paper-trading bot, https://trader.marwansummakieh.me), Storyroom (realtime Yjs/TipTap novel-writing workspace), Neon Frontier (a single-player RTS in Unity 6 with a downloadable Windows demo), an MSc thesis on simulated prosthetic vision, Media (a self-hosted media server) and Music (a web music player with jam sessions). See the home page and `/work`.";
   }
 
   if (normalized.includes("trader") || normalized.includes("trading") || normalized.includes("alpaca")) {
@@ -223,7 +227,7 @@ CONTACT_INFO_END`;
   }
 
   if (normalized.includes("game") || normalized.includes("unity") || normalized.includes("vr") || normalized.includes("reel")) {
-    return "Games & VR: Marwan works with Unity, C#, XR Interaction Toolkit, OpenXR, gameplay loops, physics interactions, feedback systems, and shaders. Key projects include Neon Frontier (a finished RTS with a Windows demo, `/devlog/neon-frontier`), Reel Deal/NinjaFishingVR (`/devlog/ninja-fishing-vr`), and Basketball VR.";
+    return "Games & VR: Marwan works with Unity, C#, XR Interaction Toolkit, OpenXR, gameplay loops, physics interactions, feedback systems, and shaders. Key projects: Detective Rivers (a murder mystery, `/devlog/detective-rivers`), Aphotic (underwater horror, `/devlog/aphotic`) and Klub Quest (a rhythm runner, `/devlog/klub-quest`), all made with a team of 16 at DADIU, plus Neon Frontier (an RTS with a free Windows demo, `/devlog/neon-frontier`), Reel Deal (a VR fishing game, `/devlog/ninja-fishing-vr`) and Murder Most Inconvenient (a detective prototype, `/devlog/murder-most-inconvenient`). All games: `/games`.";
   }
 
   if (normalized.includes("software") || normalized.includes("react") || normalized.includes("next") || normalized.includes("azure") || normalized.includes("cloud") || normalized.includes("backend")) {
@@ -231,10 +235,10 @@ CONTACT_INFO_END`;
   }
 
   if (normalized.includes("repo") || normalized.includes("project") || normalized.includes("devlog")) {
-    return "Every repository is listed at `/devlog`, newest first, each with a detail page (focus, milestones, stack, source). Good starting points: PC1, Storyroom, Trader, Reel Deal, Vibe-Opsy. Everything grouped by type is at `/work`.";
+    return "Every repository is listed at `/devlog`, newest first, each with a detail page (focus, milestones, stack, source). Good starting points: Neon Frontier, PC1, Reel Deal, Storyroom. Games are at `/games`, PC1 at `/pc1`, and software, research and company work at `/work`.";
   }
 
-  return "I can answer about Marwan's recent work (PC1, Trader, Storyroom, thesis), software background, games & VR, the devlog, tech stack, or contact info. Try: `what's new`, `tell me about PC1`, `show game projects`, or `contact info`.";
+  return "I can answer about Marwan's games, PC1, software background, thesis, the devlog, tech stack, or contact info. Try: `what's new`, `tell me about PC1`, `show game projects`, or `contact info`.";
 }
 
 // API Route Handler

@@ -59,14 +59,14 @@ export interface ProfileContent {
 
 export const profileContent: ProfileContent = {
   name: "Marwan Summakieh",
-  role: "Full-Stack Engineer & Creative Technologist | MSc Human-Centered AI @ DTU",
+  role: "Game Developer & Systems Engineer | MSc Human-Centered AI @ DTU",
   location: "Copenhagen, Denmark",
-  tagline: "I'm a full-stack engineer. Recently I've built a Linux distro that boots into a controller shell, a realtime multiplayer writing app, a live trading bot, and a finished VR game — and I like owning the whole thing, from the OS image to the UI.",
+  tagline: "This year I made three games with a team of 16 at DADIU, released a real-time strategy game of my own, and finished a VR fishing game at DTU. I'm also building PC1, a Linux games console whose whole interface runs in Godot. My background is full-stack, so I'm used to taking something from first prototype to a download people can run.",
   greetings: [
     "Currently writing an MSc thesis in Human-Centered AI at DTU on simulated prosthetic vision, with hands-on experience across Next.js, React, Python, Node, Godot, Unity, Docker, and Azure.",
     "I ship production applications by day and build operating systems, media servers, and games by night.",
   ],
-  availability: "Open to full-stack, systems, and AI-adjacent software engineering roles in Copenhagen (or remote).",
+  availability: "Open to game development roles (gameplay, UI and tools), and to full-stack and systems engineering, in Copenhagen or remote.",
   values: [
     {
       title: "Ship Real Products",
@@ -85,6 +85,19 @@ export const profileContent: ProfileContent = {
     },
   ],
   experiences: [
+    {
+      company: "DADIU",
+      role: "Game Developer",
+      period: "Aug 2026 – Dec 2026",
+      summary:
+        "Programmer on Denmark's national game development programme. Our team of 16 artists, designers, programmers, audio people and a producer made three games in one autumn, all free on itch.io.",
+      contributions: [
+        "Detective Rivers (graduation game): dialogue interface with synced voice lines, the question picker, and parts of the main and pause menus.",
+        "Aphotic (vertical slice): physics-based swimming, its animation and hydrothermal vents, and narrative writing.",
+        "Klub Quest (game jam): lane movement, beat scoring and adaptive music for a rhythm runner.",
+      ],
+      tech: ["Unity 6", "C#", "URP", "Wwise", "Python"],
+    },
     {
       company: "Second Sun",
       role: "Full Stack Developer Intern",
@@ -141,6 +154,7 @@ export const profileContent: ProfileContent = {
   languages: ["English (bilingual)", "Arabic (native)", "Danish (spoken)"],
   skills: {
     strengths: [
+      "Gameplay, UI and tools programming",
       "Full-stack product delivery",
       "VR & interactive 3D development",
       "Cloud infrastructure & automation",
@@ -158,6 +172,7 @@ export const profileContent: ProfileContent = {
       "C#",
       "Go",
       "Unity",
+      "Godot",
       "OpenXR",
       "Unity UI Toolkit",
       "Docker",
